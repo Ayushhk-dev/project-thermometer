@@ -1,0 +1,19 @@
+# Thermometer
+
+> Local-first study timer, schedule, and analytics app for Web, Windows, and Android. 100% free, no accounts, no ads.
+
+## Links
+- Website: https://project-thermometer.vercel.app/
+- Web App: https://project-thermometer.vercel.app/app
+- Downloads: https://project-thermometer.vercel.app/download
+- Privacy: https://project-thermometer.vercel.app/privacy
+- GitHub: https://github.com/Ayushhk-dev/project-thermometer
+- Releases: https://github.com/Ayushhk-dev/project-thermometer/releases/tag/v1.0.0
+
+## Key Features
+- Timestamp-based Focus and Break timer that persists across refreshes, sleep, and app restarts
+- Weekly Schedule with task CRUD and native scheduled reminders on Windows (toast) and Android (local notifications)
+- Analytics and streaks computed strictly from real local IndexedDB records
+- 13 offline Web Audio ambient sounds inside a compact Music popover
+- Four complete visual themes: Abyss, Aurora, Forest, and Ember
+- Validated JSON export/import for moving data between Web, Windows, and Android
