@@ -1,0 +1,179 @@
+/* Hallmark · v2.0.0 · genre: atmospheric · built: project-thermometer · redesign: polish */
+/* Critique: removed hero pill badge, solid #EEF4F4 h1, native preview header, gridlined charts, open 3-step progression, centralized core tokens */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import 'tailwindcss' source('../../');
+@source '../../../index.html';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/geist-mono';
+@import './tokens.css';
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-well: var(--bg-well);
+  --color-obsidian: var(--bg-obsidian);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-teal-accent: var(--accent-teal);
+  --color-brass-accent: var(--accent-brass);
+  --ease-calm: var(--ease-calm);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-teal);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Multi-edge radial vignette fade keeping opaque hourglass.png seamless on #060504 */
+  .hourglass-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 56% 62% at 32% 50%,
+      #000 42%,
+      rgba(0, 0, 0, 0.72) 64%,
+      rgba(0, 0, 0, 0.18) 82%,
+      transparent 98%
+    );
+    mask-image: radial-gradient(
+      ellipse 56% 62% at 32% 50%,
+      #000 42%,
+      rgba(0, 0, 0, 0.72) 64%,
+      rgba(0, 0, 0, 0.18) 82%,
+      transparent 98%
+    );
+  }
+
+  @keyframes quiet-bar {
+    0%,
+    100% {
+      transform: scaleY(0.32);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .sound-bar {
+    transform-origin: bottom center;
+    animation: quiet-bar 1.8s var(--ease-calm) infinite;
+  }
+
+  /* Subtle film-grain atmosphere via inline SVG data URI (zero network requests) */
+  .atmosphere-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  }
+
+  /* Full-content crossfade for workspace destinations (no clipped sliding panels) */
+  @keyframes dashboard-view-fade {
+    from {
+      opacity: 0;
+      transform: scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .dashboard-view-enter {
+    animation: dashboard-view-fade 240ms var(--ease-calm) both;
+  }
+
+  @keyframes dashboard-overlay-in {
+    from {
+      opacity: 0;
+      transform: scale(0.978) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .dashboard-overlay-enter {
+    animation: dashboard-overlay-in 220ms var(--ease-calm) both;
+  }
+
+  @keyframes aurora-drift {
+    0%,
+    100% {
+      transform: translate3d(-4%, -2%, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(4%, 3%, 0) scale(1.06);
+    }
+  }
+
+  .aurora-ribbon {
+    animation: aurora-drift 22s ease-in-out infinite;
+  }
+
+  .aurora-ribbon-slow {
+    animation: aurora-drift 30s ease-in-out infinite reverse;
+  }
+
+  /* User-selected reduced motion inside dashboard Settings */
+  [data-motion='reduced'] .dashboard-view-enter,
+  [data-motion='reduced'] .dashboard-overlay-enter,
+  [data-motion='reduced'] .aurora-ribbon,
+  [data-motion='reduced'] .aurora-ribbon-slow,
+  [data-motion='reduced'] .sound-bar {
+    animation: none !important;
+  }
+
+  [data-motion='reduced'] .dashboard-shell *,
+  [data-motion='reduced'] .dashboard-shell *::before,
+  [data-motion='reduced'] .dashboard-shell *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

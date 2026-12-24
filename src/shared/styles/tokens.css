@@ -1,0 +1,256 @@
+:root {
+  /* Atmospheric surfaces */
+  --bg-void: #040708;
+  --bg-surface: #070c0e;
+  --bg-elevated: #0b1214;
+  --bg-well: #060a0b;
+  --bg-obsidian: #060504;
+  --bg-chrome: rgba(5, 9, 11, 0.92);
+  --bg-preview-shell: rgba(7, 12, 14, 0.88);
+  --bg-preview-footer: rgba(4, 7, 8, 0.65);
+
+  /* Borders & hairlines */
+  --border-subtle: rgba(212, 234, 236, 0.09);
+  --border-strong: rgba(212, 234, 236, 0.18);
+  --border-teal: rgba(94, 181, 186, 0.30);
+
+  /* Ink hierarchy (verified WCAG AA+ on dark surfaces) */
+  --ink-primary: #eef4f4;
+  --ink-secondary: #98aeb1;
+  --ink-muted: #768d90;
+  --ink-tagline-idle: #788282;
+  --ink-control-dark: #040708;
+
+  /* Restrained accent tokens */
+  --accent-teal: #5eb5ba;
+  --accent-teal-hover: #7cc8cc;
+  --accent-teal-deep: #1e4b4f;
+  --accent-teal-soft: rgba(94, 181, 186, 0.10);
+  --accent-teal-active: rgba(94, 181, 186, 0.16);
+  --accent-teal-bar: rgba(94, 181, 186, 0.34);
+  --accent-teal-bar-soft: rgba(94, 181, 186, 0.28);
+  --accent-teal-ring: rgba(94, 181, 186, 0.55);
+
+  /* Muted control states */
+  --control-thumb-off: #65797c;
+  --control-bar-muted: #3d4e51;
+  --schedule-dot-slate: #6f868a;
+
+  /* Warm counterpoint reserved for the Hourglass obsidian interlude */
+  --accent-brass: #c8a46b;
+  --accent-brass-soft: rgba(200, 164, 107, 0.14);
+  --overlay-brass-glow: rgba(200, 164, 107, 0.08);
+
+  /* Hero & atmospheric overlays */
+  --overlay-hero-top: rgba(4, 7, 8, 0.50);
+  --overlay-hero-mid: rgba(4, 7, 8, 0.16);
+  --overlay-hero-left: rgba(4, 7, 8, 0.80);
+  --overlay-hero-left-mid: rgba(4, 7, 8, 0.34);
+  --overlay-teal-wash: rgba(29, 88, 92, 0.24);
+  --overlay-obsidian-fade: rgba(6, 5, 4, 0.62);
+
+  /* Typography */
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Weighted motion curve (cinematic deceleration) */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Dashboard calm break surface tint */
+  --bg-break: #070d0e;
+  --accent-break: #8bb8b4;
+  --accent-break-soft: rgba(139, 184, 180, 0.12);
+  --border-break: rgba(139, 184, 180, 0.28);
+  --status-success: #5ea88a;
+  --status-success-soft: rgba(94, 168, 138, 0.12);
+  --status-warning: #c8a46b;
+  --status-warning-soft: rgba(200, 164, 107, 0.14);
+  --status-danger: #c96f6b;
+  --status-danger-soft: rgba(201, 111, 107, 0.12);
+
+  /* Shared dashboard overlay & surface depth tokens */
+  --shadow-nav: 0 14px 40px -18px rgba(0, 0, 0, 0.88);
+  --shadow-panel: 0 28px 80px -24px rgba(0, 0, 0, 0.90);
+  --overlay-scrim: rgba(2, 5, 7, 0.42);
+  --surface-panel: rgba(7, 13, 15, 0.84);
+  --surface-nav: rgba(6, 12, 14, 0.74);
+  --surface-radius: 1.125rem;
+  --surface-blur: 18px;
+  --border-swatch: rgba(255, 255, 255, 0.10);
+  --font-display: var(--font-sans);
+  --font-timer: var(--font-mono);
+  --timer-tracking: -0.04em;
+  --density-pad: 1.5rem;
+  --density-gap: 1.5rem;
+  --dial-glow: rgba(94, 181, 186, 0.22);
+}
+
+/* Dashboard-scoped themes applied only inside /app (landing page :root untouched) */
+/* Uses data-tm-theme so Astryx <Theme> owning data-theme="dark" never collides */
+[data-tm-theme='abyss'],
+[data-tm-theme='abyssal'] {
+  --bg-void: #04080a;
+  --bg-surface: #071013;
+  --bg-elevated: #0b161a;
+  --bg-well: #050b0e;
+  --bg-break: #061012;
+  --surface-panel: rgba(7, 16, 19, 0.82);
+  --surface-nav: rgba(6, 13, 16, 0.72);
+  --surface-radius: 1.25rem;
+  --surface-blur: 18px;
+  --border-subtle: rgba(208, 234, 238, 0.11);
+  --border-strong: rgba(208, 234, 238, 0.20);
+  --border-teal: rgba(99, 191, 196, 0.36);
+  --ink-primary: #eef5f6;
+  --ink-secondary: #a1b8bc;
+  --ink-muted: #8aa4a8;
+  --ink-control-dark: #04080a;
+  --accent-teal: #63bfc4;
+  --accent-teal-hover: #82d0d4;
+  --accent-teal-soft: rgba(99, 191, 196, 0.12);
+  --accent-teal-active: rgba(99, 191, 196, 0.20);
+  --accent-break: #8bbcb8;
+  --accent-break-soft: rgba(139, 188, 184, 0.14);
+  --border-break: rgba(139, 188, 184, 0.30);
+  --dial-glow: rgba(99, 191, 196, 0.28);
+  --timer-tracking: -0.04em;
+}
+
+[data-tm-theme='forest'],
+[data-tm-theme='moss'] {
+  --bg-void: #060b08;
+  --bg-surface: #0b130e;
+  --bg-elevated: #111c15;
+  --bg-well: #080e0a;
+  --bg-break: #08110e;
+  --surface-panel: rgba(11, 19, 14, 0.84);
+  --surface-nav: rgba(9, 15, 11, 0.74);
+  --surface-radius: 1.5rem;
+  --surface-blur: 16px;
+  --border-subtle: rgba(214, 234, 220, 0.11);
+  --border-strong: rgba(214, 234, 220, 0.20);
+  --border-teal: rgba(134, 194, 152, 0.36);
+  --ink-primary: #edf4ef;
+  --ink-secondary: #a2b8a8;
+  --ink-muted: #8ea896;
+  --ink-control-dark: #060b08;
+  --accent-teal: #86c298;
+  --accent-teal-hover: #a1d4b0;
+  --accent-teal-soft: rgba(134, 194, 152, 0.12);
+  --accent-teal-active: rgba(134, 194, 152, 0.20);
+  --accent-break: #8fbdb7;
+  --accent-break-soft: rgba(143, 189, 183, 0.14);
+  --border-break: rgba(143, 189, 183, 0.30);
+  --dial-glow: rgba(134, 194, 152, 0.22);
+  --timer-tracking: -0.03em;
+}
+
+[data-tm-theme='aurora'],
+[data-tm-theme='slate'] {
+  --bg-void: #060813;
+  --bg-surface: #0c1020;
+  --bg-elevated: #13182d;
+  --bg-well: #080b18;
+  --bg-break: #080e1a;
+  --surface-panel: rgba(12, 16, 30, 0.78);
+  --surface-nav: rgba(10, 14, 26, 0.70);
+  --surface-radius: 1.375rem;
+  --surface-blur: 22px;
+  --border-subtle: rgba(218, 226, 248, 0.12);
+  --border-strong: rgba(218, 226, 248, 0.22);
+  --border-teal: rgba(138, 180, 248, 0.36);
+  --ink-primary: #eff2fa;
+  --ink-secondary: #aab3cb;
+  --ink-muted: #9aa4bf;
+  --ink-control-dark: #060813;
+  --accent-teal: #8ab4f8;
+  --accent-teal-hover: #a8c7fa;
+  --accent-teal-soft: rgba(138, 180, 248, 0.12);
+  --accent-teal-active: rgba(138, 180, 248, 0.20);
+  --accent-break: #9fc2e6;
+  --accent-break-soft: rgba(159, 194, 230, 0.14);
+  --border-break: rgba(159, 194, 230, 0.30);
+  --dial-glow: rgba(138, 180, 248, 0.30);
+  --timer-tracking: -0.025em;
+}
+
+[data-tm-theme='ember'],
+[data-tm-theme='obsidian'] {
+  --bg-void: #080605;
+  --bg-surface: #120e0b;
+  --bg-elevated: #1a1410;
+  --bg-well: #0b0806;
+  --bg-break: #100d0b;
+  --surface-panel: rgba(18, 14, 11, 0.85);
+  --surface-nav: rgba(14, 10, 8, 0.76);
+  --surface-radius: 0.9rem;
+  --surface-blur: 16px;
+  --border-subtle: rgba(240, 224, 200, 0.11);
+  --border-strong: rgba(240, 224, 200, 0.21);
+  --border-teal: rgba(217, 164, 102, 0.38);
+  --ink-primary: #f5efe7;
+  --ink-secondary: #bdaea0;
+  --ink-muted: #a89986;
+  --ink-control-dark: #080605;
+  --accent-teal: #d9a466;
+  --accent-teal-hover: #e5bb86;
+  --accent-teal-soft: rgba(217, 164, 102, 0.12);
+  --accent-teal-active: rgba(217, 164, 102, 0.20);
+  --accent-break: #c9aa8e;
+  --accent-break-soft: rgba(201, 170, 142, 0.14);
+  --border-break: rgba(201, 170, 142, 0.30);
+  --dial-glow: rgba(217, 164, 102, 0.24);
+  --timer-tracking: -0.035em;
+}
+
+/* Bridge Thermometer tokens into Astryx primitives inside /app */
+[data-tm-theme] [data-astryx-theme] {
+  --color-accent: var(--accent-teal);
+  --color-accent-hover: var(--accent-teal-hover);
+  --color-text-primary: var(--ink-primary);
+  --color-text-secondary: var(--ink-secondary);
+  --color-text-muted: var(--ink-muted);
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
+  --font-family-body: var(--font-sans);
+  --font-family-heading: var(--font-display);
+  --font-family-code: var(--font-mono);
+}
+
+/* Typography style preference */
+[data-font='sans'] {
+  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-timer: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+[data-font='serif'] {
+  --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  --font-timer: Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+}
+
+[data-font='serif'] [role='timer'] {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+[data-font='mono'] {
+  --font-display: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-timer: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Visual density preference */
+[data-density='airy'] {
+  --density-pad: 2rem;
+  --density-gap: 2rem;
+}
+
+[data-density='balanced'] {
+  --density-pad: 1.5rem;
+  --density-gap: 1.375rem;
+}
+
+[data-density='compact'] {
+  --density-pad: 1rem;
+  --density-gap: 0.9rem;
+}

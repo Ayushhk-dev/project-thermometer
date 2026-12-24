@@ -1,0 +1,1 @@
+export { StudyDashboardRoutes } from './StudyDashboardShell';

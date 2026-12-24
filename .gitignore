@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-desktop/
+dist-android/
+
+# Compiled binaries & installers (host in GitHub Releases instead)
+public/downloads/
+*.exe
+*.msi
+*.apk
+*.aab
+
+# Rust / Tauri build artifacts
+platforms/windows/src-tauri/target/
+
+# Android / Gradle build artifacts & signing secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.jks
+*.keystore
+
+# Local agent / tooling / video scratch folders
+.agent/
+.agents/
+.superpowers/
+agentic-awesome-skills-source/
+skills-lock.json
+announcement-video/
+thermometer-announcement.mp4
+
+# Environment & OS files
+.env*.local
+*.log
+.DS_Store
+Thumbs.db
