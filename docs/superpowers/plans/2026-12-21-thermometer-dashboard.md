@@ -1,9 +1,0 @@
-# Thermometer Study Dashboard — Implementation Plan
-
-1. **Foundation & Tokens (`src/shared/styles/tokens.css`, `src/modules/study-app/types/domain.ts`, `themes/themes.ts`):** Define 4 contrast-safe theme token sets under `[data-theme="..."]` (leaving `:root` unchanged for `/`), strict TypeScript domain types, and theme catalog.
-2. **Local Storage & Backup (`storage/db.ts`, `storage/backup.ts` + tests):** Implement versioned IndexedDB wrapper (`thermometer-db` v1) with in-memory fallback, plus versioned JSON export, strict import validator, merge/replace modes, and clear-all helper.
-3. **Pure Engines (`engine/timer.ts`, `engine/streaks.ts`, `engine/analytics.ts` + tests):** Build timestamp-based timer state machine, local-timezone streak calculator, and real-data analytics selectors with full Vitest coverage.
-4. **Web Audio & Platform Hooks (`audio/noiseEngine.ts`, `hooks/useFullscreen.ts`, `hooks/useReminders.ts`, `hooks/useStudyStore.tsx`):** Build local white/brown noise engine, safe fullscreen hook, honest in-app + optional browser notification hook, and centralized dashboard state context backed by IndexedDB.
-5. **Shell & Views (`components/*`, `views/*`):** Build full-screen sidebar-less desktop shell with bottom-left/bottom-right split navigation, distinct mobile 5-item bottom bar + `More` sheet, `FocusView` (+ Focus Mode), `BreakView`, `AnalyticsView`, `ScheduleView`, `MusicView`, `ThemesView`, `SettingsView`, `BackupView`.
-6. **Router Integration (`src/app/App.tsx`, `src/app/App.test.tsx`):** Route `/app/*` to `StudyDashboardRoutes` without landing Navbar/Footer while keeping `/`, `/privacy`, and `*` intact.
-7. **Testing, Audit & QA:** Run `tsc --noEmit`, full `vitest run` (unit + integration tests), `npm run build`, Hallmark `sloplint.mjs`, independent code/a11y review, and real browser verification across `320px`, `375px`, `768px`, and `1366px+`.

@@ -15,6 +15,10 @@ public/downloads/
 
 # Rust / Tauri build artifacts
 platforms/windows/src-tauri/target/
+platforms/windows/src-tauri/gen/
+
+# Internal planning docs
+docs/superpowers/
 
 # Android / Gradle build artifacts & signing secrets
 android/.gradle/
