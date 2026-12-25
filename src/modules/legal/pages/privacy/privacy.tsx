@@ -24,7 +24,11 @@ export function PrivacyPage() {
             There are no advertisements, tracking scripts, third party analytics services, or marketing cookies on this site. Typography is bundled locally so visiting the page makes no external font requests.
           </p>
           <p>
-            When the full study application is built in a later phase, this notice should be updated to describe how study schedules, focus settings, and optional features handle user data.
+            The full {SITE_CONFIG.name} study app runs entirely locally on your device. Your focus
+            sessions, timer state, scheduled tasks, themes, and preferences are stored in local
+            IndexedDB storage — never uploaded to a server. Each platform (Web, Windows, and
+            Android) keeps its own separate local storage, and you can export, import, or clear
+            your data anytime in Settings.
           </p>
         </div>
 
