@@ -30,9 +30,6 @@ export function Footer({ inert = false }: IFooterProps) {
             <p className="mt-4 max-w-sm text-sm leading-6 text-[var(--ink-secondary)]">
               A calm study planning and focus workspace built to stay free forever. No ads, no subscriptions, and no locked features.
             </p>
-            <p className="mt-4 font-mono text-xs text-[var(--ink-muted)]">
-              Frontend preview phase · Product name is temporary
-            </p>
           </div>
 
           <div className="lg:col-span-2">
