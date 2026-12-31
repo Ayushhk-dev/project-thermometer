@@ -12,13 +12,21 @@ public/downloads/
 *.msi
 *.apk
 *.aab
+*.AppImage
+*.deb
+*.rpm
 
 # Rust / Tauri build artifacts
-platforms/windows/src-tauri/target/
-platforms/windows/src-tauri/gen/
+platforms/**/target/
+platforms/**/gen/
 
-# Internal planning docs
+# Internal planning docs & audits
 docs/superpowers/
+seo-report/
+
+# Store submission-only assets (not used by app or website)
+public/images/store-logo-1080x1080.png
+public/images/store-poster-720x1080.png
 
 # Android / Gradle build artifacts & signing secrets
 android/.gradle/
@@ -26,6 +34,7 @@ android/build/
 android/app/build/
 android/capacitor-cordova-android-plugins/build/
 android/local.properties
+android/keystore.properties
 *.jks
 *.keystore
 
@@ -36,10 +45,14 @@ android/local.properties
 agentic-awesome-skills-source/
 skills-lock.json
 announcement-video/
+feature-videos/
 thermometer-announcement.mp4
 
-# Environment & OS files
+# Environment, keys & OS files
+.env
 .env*.local
+*.pem
+*.key
 *.log
 .DS_Store
 Thumbs.db
