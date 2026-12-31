@@ -6,7 +6,7 @@
 
 **Plan the work. Hold the focus. Make time count.**
 
-A calm, local-first study planning and focus workspace for **Web**, **Windows (Tauri 2)**, and **Android (Capacitor 8)**.
+A calm, local-first study planning, distraction-free focus, and collaboration workspace for **Web**, **Windows (Tauri 2)**, **Linux (Tauri 2)**, and **Android (Capacitor 8)**.
 
 <p>
   <strong>100% Free</strong> · <strong>No Accounts</strong> · <strong>No Ads</strong> · <strong>Local-First</strong>
@@ -26,31 +26,66 @@ Thermometer is built around a simple idea: focus isn't measured in frantic hours
 
 ---
 
-## What It Includes
+## What's New in v2.0
 
-### 1. Focus Timer
+- **Distraction Blocker & Focus Lock** — Native app blocking on **Windows**, **Android**, and **Linux (X11)** with real app icons, Focus Lock enforcement, and a triggered wait-time overlay (0–100 min) that appears only while an active focus session is running and you open a selected app. *(Wayland and Web truthfully report unsupported status instead of faking protection.)*
+- **Study Together** — Private collaborative rooms with room codes, shared focus timer, participant status, chat with emoji reactions, and user-controlled WebRTC microphone, camera, and screen share.
+- **Thermometer Sync (No Accounts)** — Pair devices using a QR code (with live camera scanner) or an 8-character single-use pairing code. Supports two-way encrypted sync (`AES-GCM`), offline outbox queueing, deduplication, and device revocation over LAN or a self-hosted relay.
+- **Workspaces** — Save reusable focus environments combining tasks, durations, automatic or manual break settings, themes, and sound presets.
+- **Global Quick Capture** — Quickly capture tasks, notes, and reminders from anywhere inside the app (`Ctrl + Shift + Alt`).
+- **Smart Break System** — Adaptive focus-interval reminders with configurable microbreaks, long breaks, snoozing, guided activity prompts, optional break music transitions, and break analytics.
+- **Focus Timeline** — Chronological Day / Week / Month focus-session timeline alongside subject-wise analytics and daily streaks.
+- **40 Offline Tracks + 18-Layer Focus Sound Mixer** — Expanded built-in library (Lo-fi, Classical, Nature, Ambient, Frequency-inspired, Atmospheric), custom local audio import (`MP3`, `WAV`, `OGG`, `FLAC`, `M4A/AAC`), playlists, favourites, shuffle/repeat, and mixable ambient sound layers.
+- **10 Full Atmospheric Themes** — Expanded from 4 to 10 complete themes (`Abyss`, `Aurora`, `Forest`, `Ember`, `Crimson`, `Obsidian`, `Arctic`, `Sakura`, `Solar`, and `Amethyst`) with instant click-to-apply switching and a translucent theme-tinted sidebar.
+- **Linux Desktop Port** — Genuine Tauri 2 + WebKitGTK 4.1 Linux port (`platforms/linux/`) with XDG `.desktop` app discovery, `notify-send` notifications, StatusNotifier tray icon, user-level autostart, X11 EWMH Distraction Blocker, truthful Wayland handling, and automated `.AppImage` / `.deb` / `.rpm` builds via GitHub Actions.
+- **First-Install Guided Onboarding** — Interactive walkthrough on native Windows and Android installs covering Distraction Blocker and Study Together.
+
+---
+
+## Core Features
+
+### 1. Focus Timer & Smart Break System
 - Timestamp-based countdown engine that stays accurate across tab switches, sleep, page refreshes, and app restarts.
 - Clear state machine: **Ready → Running → Paused → Completed** (plus explicit handling for interrupted sessions).
-- Start, pause, resume, reset, customizable focus & break durations, and a distraction-free **Focus Mode**.
+- Configurable focus durations, microbreaks, long breaks, snoozing, guided break prompts, and a distraction-free **Focus Mode**.
 
-### 2. Break Timer
-- Dedicated short and long break screen with a calmer atmosphere.
-- Preserves your active focus session label and lets you transition right back into studying.
+### 2. Distraction Blocker & Focus Lock
+- Select only the installed apps you want to guard — nothing is blocked automatically.
+- Real app icons on Windows and Android, with local usage tracking and override controls.
+- The wait-time slider appears **exclusively inside the triggered overlay** during an active normal focus session (`0` = *Use now*, up to `100 min`). Never shown during idle, paused, or break states.
+- Requires zero root/admin privileges and never collects keystrokes, screenshots, or browsing history.
 
-### 3. Smart Scheduling
-- Weekly calendar with day selection, week navigation, task creation, editing, completion, and deletion.
-- Link any scheduled task directly into the Focus timer.
-- **Native scheduled reminders** on Windows (toast notifications) and Android (local notifications) designed to alert you with *"Let's Begin This Session"* even when the app is closed.
+### 3. Study Together
+- Create or join private rooms with a room code — no account or login required.
+- Shared focus sessions, participant list, real-time chat with emoji reactions, and opt-in microphone, camera, and screen sharing.
+- Uses a lightweight self-hosted signaling server (`platforms/together-signaling/`).
 
-### 4. Atmospheric Themes
-Four complete visual environments — not just accent colour swaps — persisted locally across sessions:
+### 4. Thermometer Sync
+- Account-free multi-device sync using cryptographic device identities, QR codes, and single-use 8-character codes (`XXXX-XXXX`).
+- End-to-end encrypted payloads with safe CRDT-style merging, offline outbox queue, and redacted diagnostic logs.
+- Optional self-hosted relay server included in `platforms/sync-relay/`.
+
+### 5. Workspaces, Smart Scheduling & Quick Capture
+- Save dedicated **Workspaces** with task links, durations, themes, and music presets.
+- Weekly calendar with day selection, task CRUD, completion states, and direct task linking into the Focus timer.
+- **Quick Capture** (`Ctrl + Shift + Alt`) for fast tasks, notes, and reminders.
+- Native reminders on Windows (scheduled toast), Android (local alarm channel), and Linux (`notify-send` while running / in tray).
+
+### 6. Ten Complete Atmospheric Themes
+Every theme styles the entire interface — backgrounds, surfaces, borders, text hierarchy, controls, and overlays — not just accent colors:
 
 | Theme | Mood |
 |---|---|
 | **Abyss** | Deep underwater charcoal & muted teal lighting |
-| **Aurora** | Dark atmospheric blue & soft luminous tones |
 | **Forest** | Quiet botanical greens & grounded darkness |
-| **Ember** | Warm dark charcoal & restrained amber glow |
+| **Aurora** | Nocturnal indigo & soft violet polar ribbons |
+| **Ember** | Warm candlelit charcoal & muted amber glow |
+| **Crimson** | Deep velvet dark with restrained scarlet highlights |
+| **Obsidian** | Pure `#000000` monochrome black & crisp grayscale |
+| **Arctic** | Frozen midnight blue & icy cyan illumination |
+| **Sakura** | Deep plum charcoal softened by muted rose accents |
+| **Solar** | Dark bronze & warm amber golden highlights |
+| **Amethyst** | Deep twilight purple & refined lavender atmosphere |
 
 <p align="center">
   <img src="public/images/theme-forest.png" alt="Forest theme backdrop" width="32%" />
@@ -58,32 +93,16 @@ Four complete visual environments — not just accent colour swaps — persisted
   <img src="public/images/theme-ember.png" alt="Ember theme backdrop" width="32%" />
 </p>
 
-### 5. Focus Sounds
-- **13 offline Web Audio ambient channels** inside a compact floating Music popover.
-- No external streaming URLs, no accounts, and works completely offline.
-- Play/pause, volume control, mute, and quick category filters.
+### 7. Music Library (40 Offline Tracks) & 18-Layer Sound Mixer
+- **40 built-in offline Web Audio tracks** across Lo-fi, Classical, Noise & Nature, Ambient, Frequency-inspired, and Atmospheric categories.
+- **18-layer Focus Sound Mixer** to blend rain, wind, fireplace, crickets, brown/pink/white noise, and more simultaneously.
+- **Local audio import** (`MP3`, `WAV`, `OGG`, `FLAC`, `M4A/AAC`), custom playlists, favourites, recently played, search, shuffle, and repeat.
 
-### 6. Analytics & Session History
-- Total focus time, completed sessions, today's focus time, and daily streaks.
-- Daily, weekly, and monthly chart views with subject-wise distribution.
-- Inline session editing & deletion — all derived strictly from real local records (never fabricated data).
-
-### 7. Customization & Data Privacy
-- Organized Settings panel: General, Pomodoro, Appearance & Themes, Notifications, Sound & Audio, Focus Behaviour, and Data & Privacy.
-- **IndexedDB local-first storage** — your data stays on your device.
-- Validated **JSON export & import** so you can back up or move your data between Web, Windows, and Android anytime.
-
----
-
-## How It Works
-
-1. **Plan** — Set your subject or add tasks to the weekly Schedule.
-2. **Focus** — Launch a timed session, turn on ambient sound if helpful, and enter Focus Mode.
-3. **Review** — Track streaks, completed sessions, and time distribution in Analytics.
-
-<p align="center">
-  <img src="public/images/hourglass.png" alt="Thermometer hourglass visual" width="120" />
-</p>
+### 8. Analytics, Focus Timeline & Data Privacy
+- Total focus time, completed sessions, today's focus time, daily streaks, and **Focus Timeline** (Day / Week / Month).
+- Break analytics (completed, skipped, snoozed, duration, microbreak vs long break).
+- Inline session editing & deletion — derived strictly from real local IndexedDB records.
+- Validated **JSON export & import** for full portability and backups.
 
 ---
 
@@ -93,36 +112,18 @@ Four complete visual environments — not just accent colour swaps — persisted
 - No advertisements or trackers
 - No mandatory accounts or sign-ups
 - No locked features
-- Local-first by design
+- Local-first and privacy-first by design
 
 ---
 
 ## Platform Support
 
-| Platform | Tech Stack | Native Reminders | Status |
-|---|---|---|---|
-| **Web** | React 19, TypeScript, Vite 8, Tailwind CSS v4 | In-app / browser (when open) | Available |
-| **Windows (x64)** | Tauri 2 (shared frontend + system tray) | Windows scheduled toast | Available |
-| **Android** | Capacitor 8 (shared frontend) | Android local notifications (`AlarmManager`) | v1.0 |
-| **Linux** | Planned | Planned | Coming Soon |
-
----
-
-## FAQ
-
-**Does Thermometer require an account?**  
-No. Open the app and start focusing immediately.
-
-**Does my data sync automatically between the website, Windows, and Android?**  
-No. Each platform stores its own local database. Use **Settings → Data & Privacy → Export / Import JSON** to move your data manually.
-
-**Can scheduled reminders fire when the app is closed?**  
-- **Web:** Not guaranteed once the tab is closed.  
-- **Windows:** Yes, via Windows scheduled toast notifications (PC must be powered on and awake).  
-- **Android:** Yes, via native local notifications (subject to Android `POST_NOTIFICATIONS` and exact-alarm permissions).
-
-**Will my data stay on my device?**  
-Yes. All tasks, sessions, timer state, and preferences are stored locally in IndexedDB.
+| Platform | Tech Stack | Distraction Blocker | Native Reminders | Status |
+|---|---|---|---|---|
+| **Web** | React 19, TypeScript, Vite 8, Tailwind CSS v4 | Not available in browsers | In-app / browser (when open) | Available |
+| **Windows (x64)** | Tauri 2 + system tray | Native foreground monitor | Windows scheduled toast | Available |
+| **Android** | Capacitor 8 | Usage Access + overlay | Android local notifications | Available |
+| **Linux (x64)** | Tauri 2 + WebKitGTK 4.1 | X11 EWMH (Wayland reported unavailable) | `notify-send` while running / in tray | Source ready (CI builds `.AppImage`, `.deb`, `.rpm`) |
 
 ---
 
@@ -130,20 +131,28 @@ Yes. All tasks, sessions, timer state, and preferences are stored locally in Ind
 
 ```text
 project-thermometer/
-├── src/                    # Shared React + TypeScript frontend
-│   ├── app/                # Routing & root shell
+├── src/                         # Shared React 19 + TypeScript frontend
+│   ├── app/                     # Routing & root shell
 │   ├── modules/
-│   │   ├── landing/        # Public landing page
-│   │   ├── download/       # /download comparison & download page
-│   │   ├── legal/          # Privacy & 404 pages
-│   │   └── study-app/      # Focus dashboard (timer, break, music, analytics, schedule, settings)
-│   └── shared/             # Platform bridges (desktop.ts, android.ts), UI primitives, constants
-├── public/images/          # Brand icon, hero backdrop, hourglass, theme backgrounds
-├── platforms/windows/      # Tauri 2 Windows desktop shell
-├── android/                # Capacitor 8 Android project
-├── capacitor.config.ts     # Capacitor configuration
-└── vite.config.ts          # Vite & Vitest configuration
+│   │   ├── landing/             # Public landing page
+│   │   ├── download/            # /download page & platform comparison
+│   │   ├── legal/               # Privacy & 404 pages
+│   │   └── study-app/           # Focus dashboard, themes, 40-track audio, mixer,
+│   │                            # blocker, workspaces, timeline, sync & Study Together
+│   └── shared/                  # Platform bridges (desktop.ts, android.ts, blockerBridge.ts)
+├── public/images/               # Brand icon, hero backdrop, hourglass, theme backgrounds
+├── platforms/
+│   ├── windows/                 # Tauri 2 Windows desktop shell
+│   ├── linux/                   # Tauri 2 Linux desktop shell + build-linux.sh + parity matrix
+│   ├── sync-relay/              # Optional self-hosted encrypted Sync WebSocket relay
+│   └── together-signaling/      # Optional self-hosted Study Together signaling server
+├── android/                     # Capacitor 8 Android project + native blocker service
+├── .github/workflows/           # CI builders for Windows (NSIS) & Linux (AppImage/.deb/.rpm)
+├── capacitor.config.ts          # Capacitor configuration
+└── vite.config.ts               # Vite & Vitest configuration
 ```
+
+---
 
 ## Local Development
 
@@ -167,9 +176,23 @@ npm run build
 Requires Rust (`cargo` / `rustc`) and WebView2:
 
 ```powershell
-cd platforms/windows/src-tauri
-npx @tauri-apps/cli@2 build --bundles nsis
+npx @tauri-apps/cli@2 build --config platforms/windows/src-tauri/tauri.conf.json
 ```
+
+### Linux Desktop Build (Tauri 2)
+
+On **Ubuntu 22.04+ / Debian 12+**:
+
+```bash
+sudo apt update && sudo apt install -y \
+  libwebkit2gtk-4.1-dev build-essential curl wget file \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev \
+  librsvg2-dev libnotify-bin x11-utils
+
+./platforms/linux/build-linux.sh
+```
+
+Or run the **Build Linux Packages (Tauri 2)** workflow directly in GitHub Actions to generate `Thermometer-Linux-x64.AppImage`, `Thermometer-Linux-x64.deb`, and `Thermometer-Linux-x64.rpm`. See [`platforms/linux/README.md`](platforms/linux/README.md) for the full Windows-to-Linux parity matrix and X11/Wayland notes.
 
 ### Android APK Build (Capacitor 8)
 
