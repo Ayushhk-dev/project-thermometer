@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.thermometer.desktop</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Thermometer</name>
+  <summary>Free, local-first study timer, schedule, and focus workspace</summary>
+  <description>
+    <p>
+      Thermometer helps students and focused workers plan tasks, run Pomodoro and custom focus sessions,
+      review Focus Timeline analytics, play 40 offline ambient tracks with an 18-layer mixer, collaborate
+      in private Study Together rooms, and stay protected with Focus Lock — with zero ads and zero accounts.
+    </p>
+  </description>
+  <launchable type="desktop-id">app.thermometer.desktop.desktop</launchable>
+  <url type="homepage">https://project-thermometer.vercel.app/</url>
+  <releases>
+    <release version="2.0.0" date="2027-01-01" />
+  </releases>
+</component>

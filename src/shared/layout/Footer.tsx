@@ -115,16 +115,37 @@ export function Footer({ inert = false }: IFooterProps) {
                   Privacy notice
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://github.com/Ayushhk-dev/project-thermometer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink-secondary)] transition-colors duration-200 hover:text-[var(--ink-primary)]"
+                >
+                  GitHub repository
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/Ayushhk-dev/project-thermometer/releases/tag/v1.0.0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink-secondary)] transition-colors duration-200 hover:text-[var(--ink-primary)]"
+                >
+                  Releases
+                </a>
+              </li>
             </ul>
             <p className="mt-4 text-xs leading-5 text-[var(--ink-muted)]">
-              Zero tracking scripts, cookies, or third party analytics on this website.
+              Zero tracking scripts, cookies, or third-party analytics on this website.
             </p>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-8 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name}
+            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.name} · Updated{' '}
+            <time dateTime="2026-12-31">December 31, 2026</time>
           </p>
           <p>100% free. No advertisements. No paid tiers.</p>
         </div>

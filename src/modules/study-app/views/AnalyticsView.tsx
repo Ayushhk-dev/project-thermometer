@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, Pencil, Trash2, X } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Pencil, Trash2, X } from 'lucide-react';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { useStudyStore } from '../hooks/useStudyStore';
+import { FocusTimelinePanel } from '../components/FocusTimelinePanel';
 import { toLocalDateKey } from '../engine/streaks';
 import {
   DEFAULT_SESSION_LABEL,
@@ -17,6 +18,11 @@ import {
 } from '../engine/analytics';
 import { buttonClasses } from '@/shared/ui';
 import { cn } from '@/shared/utils/cn';
+import {
+  computeBreakAnalyticsSummary,
+  loadSmartBreakState,
+} from '../engine/smartBreak';
+import { summarizeSessionsByWorkspace } from '../engine/workspace';
 
 type ChartRange = 'daily' | 'weekly' | 'monthly';
 
@@ -33,6 +39,7 @@ function formatDayShort(timestampMs: number): string {
 export function AnalyticsView() {
   const { sessions, nowMs, streak, removeSession, updateSessionLabel } = useStudyStore();
   const [chartRange, setChartRange] = useState<ChartRange>('daily');
+  const [showTimeline, setShowTimeline] = useState(false);
   const [dateFilter, setDateFilter] = useState<HistoryDateFilter>('all');
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
@@ -41,6 +48,13 @@ export function AnalyticsView() {
   const [editTask, setEditTask] = useState('');
 
   const summary = useMemo(() => computeAnalyticsSummary(sessions, nowMs), [sessions, nowMs]);
+  const breakSummary = useMemo(
+    () => computeBreakAnalyticsSummary(loadSmartBreakState().stats),
+    // Recompute when session history changes so Smart Break metrics stay fresh.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sessions.length],
+  );
+  const workspaceSummary = useMemo(() => summarizeSessionsByWorkspace(sessions), [sessions]);
   const subjects = useMemo(() => buildSubjectDistribution(sessions), [sessions]);
 
   useEffect(() => {
@@ -76,13 +90,39 @@ export function AnalyticsView() {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-[var(--ink-primary)] sm:text-3xl">
-            Analytics
+            {showTimeline ? 'Focus Timeline' : 'Analytics'}
           </h1>
           <p className="mt-1.5 text-sm text-[var(--ink-secondary)]">
-            Calculated solely from your locally recorded focus sessions. Breaks are excluded.
+            {showTimeline
+              ? 'Chronological day, week, and month view of your locally recorded sessions.'
+              : 'Calculated solely from your locally recorded focus sessions. Breaks are excluded.'}
           </p>
         </div>
+        <button
+          type="button"
+          onClick={() => setShowTimeline((v) => !v)}
+          title={showTimeline ? 'Back to Analytics' : 'Focus Timeline'}
+          aria-label={showTimeline ? 'Back to Analytics' : 'Open Focus Timeline'}
+          className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+        >
+          {showTimeline ? (
+            <>
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              Analytics
+            </>
+          ) : (
+            <>
+              Focus Timeline
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </>
+          )}
+        </button>
       </header>
+
+      {showTimeline ? (
+        <FocusTimelinePanel sessions={sessions} nowMs={nowMs} />
+      ) : (
+        <>
 
       {/* Top KPI strip (numbers only, hairline-separated — no card spam) */}
       <section
@@ -117,6 +157,37 @@ export function AnalyticsView() {
           </p>
         </div>
       </section>
+
+      {/* Compact Smart Break analytics strip */}
+      <section
+        aria-label="Break analytics"
+        className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5 text-xs"
+      >
+        <p className="font-medium text-[var(--ink-secondary)]">Break analytics</p>
+        <div className="flex flex-wrap gap-5 font-mono text-[var(--ink-muted)] tabular-nums">
+          <span>{breakSummary.completedMicrobreaks} micro</span>
+          <span>{breakSummary.completedLongBreaks} long</span>
+          <span>{breakSummary.skippedBreaks} skipped</span>
+          <span>{breakSummary.snoozedReminders} snoozed</span>
+          <span>{breakSummary.totalBreakMinutes}m total</span>
+        </div>
+      </section>
+
+      {workspaceSummary.length > 0 ? (
+        <section
+          aria-label="Workspace analytics"
+          className="mb-10 space-y-2 border-b border-[var(--border-subtle)] pb-5 text-xs"
+        >
+          <p className="font-medium text-[var(--ink-secondary)]">By workspace</p>
+          <div className="flex flex-wrap gap-4 font-mono text-[var(--ink-muted)] tabular-nums">
+            {workspaceSummary.map((ws) => (
+              <span key={ws.workspaceId}>
+                {ws.workspaceName}: {formatDurationCompact(ws.focusMinutes)} ({ws.completedSessions} done)
+              </span>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {!hasAnyFocus ? (
         <section
@@ -466,6 +537,8 @@ export function AnalyticsView() {
             )}
           </section>
         </div>
+      )}
+        </>
       )}
     </div>
   );

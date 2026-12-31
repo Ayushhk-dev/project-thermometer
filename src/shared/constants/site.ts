@@ -30,6 +30,16 @@ export const SITE_CONFIG = {
     apkUrl: '/downloads/Thermometer-Android-v1.0.apk' as string | null,
     apkSizeLabel: '10.63 MB' as string | null,
   },
+  linuxApp: {
+    version: '2.0.0',
+    supportedOs: 'Ubuntu 22.04+ / Debian 12+ / Fedora (x64)',
+    packageFormats: 'AppImage · .deb · .rpm',
+    packageFileName: 'Thermometer-Linux-x64.AppImage',
+    /** Set to '/downloads/...' once built by GitHub Actions and copied into public/downloads/. */
+    downloadUrl: null as string | null,
+    sizeLabel: null as string | null,
+    workflowUrl: 'https://github.com/Ayushhk-dev/project-thermometer/actions/workflows/build-linux.yml',
+  },
   assets: {
     heroBackground: '/images/underwater-hero.jpg',
     hourglass: '/images/hourglass.png',
@@ -42,11 +52,13 @@ export const SITE_CONFIG = {
   ] satisfies readonly INavItem[],
   featureLinks: [
     { id: 'focus-timer', title: 'Focus timer' },
+    { id: 'study-together', title: 'Study Together' },
+    { id: 'distraction-blocker', title: 'Distraction blocker' },
     { id: 'smart-scheduling', title: 'Smart scheduling' },
-    { id: 'atmospheric-themes', title: 'Atmospheric themes' },
-    { id: 'focus-sounds', title: 'Focus sounds' },
     { id: 'analytics', title: 'Analytics' },
     { id: 'session-history', title: 'Session history' },
     { id: 'customization', title: 'Customization' },
+    { id: 'atmospheric-themes', title: 'Atmospheric themes' },
+    { id: 'focus-sounds', title: 'Focus sounds' },
   ] as const,
 } as const;

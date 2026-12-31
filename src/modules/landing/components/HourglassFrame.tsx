@@ -18,15 +18,18 @@ export function HourglassFrame() {
 
       {/* Framed crop centered around the hourglass subject (x≈28%, y≈50% of 1216×808 PNG) */}
       <div className="relative aspect-[6/5] w-full overflow-hidden">
-        <img
-          src={SITE_CONFIG.assets.hourglass}
-          alt="Warm wood and brass hourglass resting in quiet shadow as sand falls between glass bulbs"
-          width={1216}
-          height={808}
-          loading="lazy"
-          decoding="async"
-          className="hourglass-mask h-full w-full object-cover object-[28%_50%]"
-        />
+        <picture>
+          <source srcSet="/images/hourglass.webp" type="image/webp" />
+          <img
+            src={SITE_CONFIG.assets.hourglass}
+            alt="Warm wood and brass hourglass resting in quiet shadow as sand falls between glass bulbs"
+            width={1216}
+            height={808}
+            loading="lazy"
+            decoding="async"
+            className="hourglass-mask h-full w-full object-cover object-[28%_50%]"
+          />
+        </picture>
 
         {/* Soft perimeter vignettes dissolve opaque dark edges seamlessly into #060504 */}
         <div

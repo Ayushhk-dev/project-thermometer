@@ -174,8 +174,7 @@
   --timer-tracking: -0.025em;
 }
 
-[data-tm-theme='ember'],
-[data-tm-theme='obsidian'] {
+[data-tm-theme='ember'] {
   --bg-void: #080605;
   --bg-surface: #120e0b;
   --bg-elevated: #1a1410;
@@ -201,6 +200,204 @@
   --border-break: rgba(201, 170, 142, 0.30);
   --dial-glow: rgba(217, 164, 102, 0.24);
   --timer-tracking: -0.035em;
+}
+
+[data-tm-theme='crimson'] {
+  --bg-void: #090708;
+  --bg-surface: #281015;
+  --bg-elevated: #32151b;
+  --bg-well: #180b0e;
+  --bg-break: #160a0d;
+  --surface-panel: rgba(24, 11, 14, 0.88);
+  --surface-nav: rgba(18, 9, 11, 0.80);
+  --surface-radius: 1.05rem;
+  --surface-blur: 18px;
+  --border-subtle: #42202a;
+  --border-strong: #5c2c3a;
+  --border-teal: rgba(232, 60, 77, 0.42);
+  --ink-primary: #f5ecee;
+  --ink-secondary: #cbb8bc;
+  --ink-muted: #a99a9d;
+  --ink-control-dark: #090708;
+  --accent-teal: #e83c4d;
+  --accent-teal-hover: #f1616f;
+  --accent-teal-soft: rgba(232, 60, 77, 0.14);
+  --accent-teal-active: rgba(232, 60, 77, 0.22);
+  --accent-break: #d47a84;
+  --accent-break-soft: rgba(165, 31, 49, 0.22);
+  --border-break: rgba(165, 31, 49, 0.42);
+  --dial-glow: rgba(232, 60, 77, 0.26);
+  --overlay-scrim: rgba(9, 4, 6, 0.56);
+  --timer-tracking: -0.035em;
+}
+
+[data-tm-theme='obsidian'] {
+  --bg-void: #000000;
+  --bg-surface: #111111;
+  --bg-elevated: #191919;
+  --bg-well: #080808;
+  --bg-break: #050505;
+  --surface-panel: rgba(12, 12, 12, 0.94);
+  --surface-nav: rgba(8, 8, 8, 0.90);
+  --surface-radius: 0.75rem;
+  --surface-blur: 12px;
+  --border-subtle: #292929;
+  --border-strong: #3f3f3f;
+  --border-teal: rgba(218, 218, 218, 0.36);
+  --ink-primary: #f2f2f2;
+  --ink-secondary: #b8b8b8;
+  --ink-muted: #858585;
+  --ink-control-dark: #000000;
+  --accent-teal: #dadada;
+  --accent-teal-hover: #f2f2f2;
+  --accent-teal-soft: rgba(218, 218, 218, 0.10);
+  --accent-teal-active: rgba(218, 218, 218, 0.18);
+  --accent-break: #929292;
+  --accent-break-soft: rgba(146, 146, 146, 0.14);
+  --border-break: rgba(146, 146, 146, 0.34);
+  --dial-glow: rgba(218, 218, 218, 0.14);
+  --overlay-scrim: rgba(0, 0, 0, 0.68);
+  --timer-tracking: -0.04em;
+}
+
+[data-tm-theme='arctic'] {
+  --bg-void: #07131d;
+  --bg-surface: #102a3a;
+  --bg-elevated: #15364a;
+  --bg-well: #0b1d2a;
+  --bg-break: #091824;
+  --surface-panel: rgba(11, 29, 42, 0.86);
+  --surface-nav: rgba(9, 24, 36, 0.78);
+  --surface-radius: 1.25rem;
+  --surface-blur: 20px;
+  --border-subtle: #234657;
+  --border-strong: #2f5e74;
+  --border-teal: rgba(101, 217, 242, 0.40);
+  --ink-primary: #e8f7fc;
+  --ink-secondary: #b4cdd8;
+  --ink-muted: #91aebb;
+  --ink-control-dark: #07131d;
+  --accent-teal: #65d9f2;
+  --accent-teal-hover: #8ce4f6;
+  --accent-teal-soft: rgba(101, 217, 242, 0.13);
+  --accent-teal-active: rgba(101, 217, 242, 0.22);
+  --accent-break: #7dbcd6;
+  --accent-break-soft: rgba(50, 141, 181, 0.20);
+  --border-break: rgba(50, 141, 181, 0.42);
+  --dial-glow: rgba(101, 217, 242, 0.28);
+  --overlay-scrim: rgba(4, 12, 19, 0.52);
+  --timer-tracking: -0.03em;
+}
+
+[data-tm-theme='sakura'] {
+  --bg-void: #160d16;
+  --bg-surface: #302033;
+  --bg-elevated: #3c2840;
+  --bg-well: #211321;
+  --bg-break: #1b101b;
+  --surface-panel: rgba(33, 19, 33, 0.88);
+  --surface-nav: rgba(26, 15, 26, 0.80);
+  --surface-radius: 1.375rem;
+  --surface-blur: 18px;
+  --border-subtle: #4a3042;
+  --border-strong: #634058;
+  --border-teal: rgba(241, 138, 184, 0.40);
+  --ink-primary: #f9edf3;
+  --ink-secondary: #d2bfc9;
+  --ink-muted: #b5a0ad;
+  --ink-control-dark: #160d16;
+  --accent-teal: #f18ab8;
+  --accent-teal-hover: #f6a6ca;
+  --accent-teal-soft: rgba(241, 138, 184, 0.14);
+  --accent-teal-active: rgba(241, 138, 184, 0.22);
+  --accent-break: #d496b4;
+  --accent-break-soft: rgba(183, 91, 135, 0.22);
+  --border-break: rgba(183, 91, 135, 0.42);
+  --dial-glow: rgba(241, 138, 184, 0.26);
+  --overlay-scrim: rgba(14, 7, 14, 0.52);
+  --timer-tracking: -0.03em;
+}
+
+[data-tm-theme='solar'] {
+  --bg-void: #100d08;
+  --bg-surface: #2a2115;
+  --bg-elevated: #362a1b;
+  --bg-well: #1c160d;
+  --bg-break: #17120b;
+  --surface-panel: rgba(28, 22, 13, 0.88);
+  --surface-nav: rgba(22, 17, 10, 0.80);
+  --surface-radius: 1.05rem;
+  --surface-blur: 18px;
+  --border-subtle: #49351f;
+  --border-strong: #63482a;
+  --border-teal: rgba(255, 179, 77, 0.42);
+  --ink-primary: #fff4e4;
+  --ink-secondary: #d4c3aa;
+  --ink-muted: #b6a58d;
+  --ink-control-dark: #100d08;
+  --accent-teal: #ffb34d;
+  --accent-teal-hover: #ffc575;
+  --accent-teal-soft: rgba(255, 179, 77, 0.14);
+  --accent-teal-active: rgba(255, 179, 77, 0.22);
+  --accent-break: #d9a76c;
+  --accent-break-soft: rgba(184, 121, 50, 0.22);
+  --border-break: rgba(184, 121, 50, 0.42);
+  --dial-glow: rgba(255, 179, 77, 0.28);
+  --overlay-scrim: rgba(10, 8, 4, 0.56);
+  --timer-tracking: -0.035em;
+}
+
+[data-tm-theme='amethyst'] {
+  --bg-void: #0b0714;
+  --bg-surface: #1f1435;
+  --bg-elevated: #2a1c47;
+  --bg-well: #140d24;
+  --bg-break: #120b20;
+  --surface-panel: rgba(20, 13, 36, 0.86);
+  --surface-nav: rgba(16, 10, 29, 0.78);
+  --surface-radius: 1.05rem;
+  --surface-blur: 20px;
+  --border-subtle: #38265c;
+  --border-strong: #4d367c;
+  --border-teal: rgba(185, 154, 255, 0.42);
+  --ink-primary: #f4effc;
+  --ink-secondary: #cfc3e6;
+  --ink-muted: #a494c2;
+  --ink-control-dark: #0b0714;
+  --accent-teal: #b99aff;
+  --accent-teal-hover: #d0baff;
+  --accent-teal-soft: rgba(185, 154, 255, 0.14);
+  --accent-teal-active: rgba(185, 154, 255, 0.22);
+  --accent-break: #c8a2ff;
+  --accent-break-soft: rgba(124, 77, 255, 0.22);
+  --border-break: rgba(124, 77, 255, 0.42);
+  --dial-glow: rgba(185, 154, 255, 0.30);
+  --overlay-scrim: rgba(8, 5, 16, 0.56);
+  --timer-tracking: -0.035em;
+}
+
+/* Theme-aware scrollbars inside the dashboard */
+[data-tm-theme] * {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+[data-tm-theme] *::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-tm-theme] *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-tm-theme] *::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+[data-tm-theme] *::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-teal);
 }
 
 /* Bridge Thermometer tokens into Astryx primitives inside /app */

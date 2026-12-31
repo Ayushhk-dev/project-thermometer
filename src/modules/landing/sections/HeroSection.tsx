@@ -10,16 +10,19 @@ export function HeroSection() {
     <section id="top" className={heroStyles.section} aria-labelledby="hero-heading">
       {/* Preserved underwater light texture anchored at top, fading cleanly to --bg-void */}
       <div className={heroStyles.bgLayer} aria-hidden="true">
-        <img
-          src={SITE_CONFIG.assets.heroBackground}
-          alt=""
-          width={3370}
-          height={1720}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          className={heroStyles.bgImage}
-        />
+        <picture>
+          <source srcSet="/images/underwater-hero.webp" type="image/webp" />
+          <img
+            src={SITE_CONFIG.assets.heroBackground}
+            alt=""
+            width={3370}
+            height={1720}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className={heroStyles.bgImage}
+          />
+        </picture>
         <div className={heroStyles.scrimTop} />
         <div className={heroStyles.scrimLeft} />
         <div className="atmosphere-grain absolute inset-0 opacity-[0.05] mix-blend-overlay" />
@@ -35,8 +38,8 @@ export function HeroSection() {
             Make time count.
           </h1>
 
-          <p className={heroStyles.subtitle}>
-            {SITE_CONFIG.name} brings customizable focus timers, calm weekly scheduling, atmospheric themes, local ambient audio, and quiet progress review into one space designed for deep study.
+          <p id="hero-summary" className={heroStyles.subtitle}>
+            {SITE_CONFIG.name} is a free, local-first study planner and Pomodoro timer combining weekly task scheduling, atmospheric themes, offline ambient audio, and progress analytics in one calm workspace.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">

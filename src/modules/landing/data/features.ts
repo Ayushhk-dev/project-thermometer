@@ -4,6 +4,8 @@ export type FeatureStatus = 'planned' | 'in-design' | 'available';
 
 export type FeatureId =
   | 'focus-timer'
+  | 'study-together'
+  | 'distraction-blocker'
   | 'smart-scheduling'
   | 'atmospheric-themes'
   | 'focus-sounds'
@@ -42,8 +44,34 @@ export const FEATURES: readonly IFeatureItem[] = [
     status: 'available',
   },
   {
-    id: 'smart-scheduling',
+    id: 'study-together',
     index: '02',
+    title: 'Study Together',
+    summary:
+      'Study side-by-side with friends, classmates, or study groups in private invite-only rooms. Everyone follows the same synced countdown with zero accounts or social feeds.',
+    highlights: [
+      'Private room codes with creator controls and optional mic, camera, or screen share',
+      'Synced focus and break timer so late joiners stay aligned automatically',
+      'Room chat with reactions and independent local focus history per student',
+    ],
+    status: 'available',
+  },
+  {
+    id: 'distraction-blocker',
+    index: '03',
+    title: 'Distraction blocker',
+    summary:
+      'Keep social apps, games, and streaming out of reach during active focus sessions and study schedules. Available natively in the Windows and Android apps.',
+    highlights: [
+      'Study, Work, Sleep, and custom profiles with overnight schedule support',
+      'Focus Lock tied directly to your running timer with an adjustable waiting delay',
+      'Local screen-time reports, real app icons, and honest browser fallback on web',
+    ],
+    status: 'available',
+  },
+  {
+    id: 'smart-scheduling',
+    index: '04',
     title: 'Smart scheduling',
     summary:
       'Plan tasks across a full seven-day week inside your browser. Click any day to review its plan, add tasks, and launch them directly into the focus timer.',
@@ -55,41 +83,15 @@ export const FEATURES: readonly IFeatureItem[] = [
     status: 'available',
   },
   {
-    id: 'atmospheric-themes',
-    index: '03',
-    title: 'Atmospheric themes',
-    summary:
-      'Shift the entire mood of your workspace — not just an accent color. Four handcrafted environments pair custom lighting, surfaces, and dial geometry.',
-    highlights: [
-      'Abyss, Forest, Aurora, and Ember visual environments',
-      'Matched dial styles: ring, compass ticks, halo, and notched frame',
-      'Live preview stage inside Settings before you apply any theme',
-    ],
-    status: 'available',
-  },
-  {
-    id: 'focus-sounds',
-    index: '04',
-    title: 'Focus sounds',
-    summary:
-      'Open the compact ambient audio popover without leaving your timer. Thirteen local Web Audio soundscapes play completely offline with zero streaming URLs.',
-    highlights: [
-      'Nature, Spaces, Noise, and Music categories with quick filtering',
-      'Heavy Rain, Thunderstorm, Fireplace, Coffee Shop, Library, Pink & Brown Noise',
-      'Per-session volume slider, mute toggle, and instant stop control',
-    ],
-    status: 'available',
-  },
-  {
     id: 'analytics',
     index: '05',
     title: 'Analytics',
     summary:
-      'Review where your focus time actually goes across days, weeks, and months. Computed strictly from locally recorded sessions with breaks excluded.',
+      'Review where your focus time actually goes across days, weeks, and months. Toggle into the chronological Focus Timeline whenever you want session-by-session detail.',
     highlights: [
       'Total focus time, completed sessions, today’s progress, and current streak',
-      'Interactive Daily, Weekly, and Monthly trend bars with focus tooltips',
-      'Subject-wise share breakdown stored solely in your browser',
+      'Focus Timeline with Day, Week, and Month views and Smart Break stats',
+      'Subject-wise share breakdown stored solely on your device',
     ],
     status: 'available',
   },
@@ -111,13 +113,91 @@ export const FEATURES: readonly IFeatureItem[] = [
     index: '07',
     title: 'Customization',
     summary:
-      'Open the non-blocking floating Settings panel while the timer keeps running behind it. Tune durations, themes, sound cues, and local backups in one place.',
+      'Open the non-blocking floating Settings panel while the timer keeps running behind it. Tune Smart Break intervals, device sync, themes, and local backups in one place.',
     highlights: [
-      'Seven organized categories from Pomodoro intervals to Focus Behaviour',
+      'Smart Break System, Sync Devices, Pomodoro intervals, and Focus Behaviour',
       'Export, validate, import, or clear local IndexedDB data anytime',
-      'Background mode, typography, density, and motion preferences',
+      'Quick Capture shortcut (Ctrl + Shift + Alt), typography, density, and motion controls',
     ],
     status: 'available',
+  },
+  {
+    id: 'atmospheric-themes',
+    index: '08',
+    title: 'Atmospheric themes',
+    summary:
+      'Shift the entire mood of your workspace — not just an accent color. Ten handcrafted environments pair custom lighting, surfaces, and dial geometry.',
+    highlights: [
+      'Abyss, Amethyst, Forest, Aurora, Ember, Crimson, Obsidian, Arctic, Sakura, and Solar',
+      'Matched dial styles: ring, compass ticks, halo, and notched frame',
+      'Instant click-to-apply switching across every view and overlay',
+    ],
+    status: 'available',
+  },
+  {
+    id: 'focus-sounds',
+    index: '09',
+    title: 'Focus sounds',
+    summary:
+      'Open the compact ambient audio popover without leaving your timer. Forty offline Web Audio tracks and an 18-layer Sound Mixer play locally with zero streaming URLs.',
+    highlights: [
+      'Lo-fi, Classical, Nature, Spaces, Ambient, Frequency, and Atmosphere categories',
+      'Multi-layer Focus Sound Mixer with built-in and custom presets',
+      'Local audio import (MP3, WAV, OGG, FLAC, M4A), playlists, and favourites',
+    ],
+    status: 'available',
+  },
+] as const;
+
+export interface IV2FeatureItem {
+  id: string;
+  title: string;
+  description: string;
+  platformNote: string;
+}
+
+export const V2_FEATURES: readonly IV2FeatureItem[] = [
+  {
+    id: 'v2-workspace',
+    title: 'Workspaces',
+    description:
+      'Saved focus environments combining your preferred focus duration, automatic or manual break mode, audio track, and quick-launch timer inside a dedicated view.',
+    platformNote: 'Web, Windows & Android',
+  },
+  {
+    id: 'v2-mixer',
+    title: 'Focus Sound Mixer',
+    description:
+      'Layer 18 ambient sounds simultaneously with independent volume, mute, master control, 6 built-in presets, and saved custom mixes alongside your 40 offline tracks.',
+    platformNote: 'Works offline',
+  },
+  {
+    id: 'v2-sync',
+    title: 'Thermometer Sync',
+    description:
+      'Pair Windows and Android devices using QR codes with camera scanning and encrypted local Wi-Fi or optional relay sync — no login, email, or cloud account.',
+    platformNote: 'Encrypted multi-device',
+  },
+  {
+    id: 'v2-smart-break',
+    title: 'Smart Break & Focus Timeline',
+    description:
+      'Adaptive microbreak and long-break reminders with snooze/skip and guided activities, paired with a chronological Day, Week, and Month Focus Timeline inside Analytics.',
+    platformNote: 'Local-first',
+  },
+  {
+    id: 'v2-quick-capture',
+    title: 'Quick Capture',
+    description:
+      'Press Ctrl + Shift + Alt on desktop or open it from the sidebar on Android to save tasks, quick notes, or reminders without breaking your flow.',
+    platformNote: 'App & desktop',
+  },
+  {
+    id: 'v2-transparent-ui',
+    title: '10 themes & transparent menu',
+    description:
+      'Expanded from 4 to 10 complete visual environments — adding Crimson, Obsidian, Arctic, Sakura, Solar, and Amethyst — with a floating transparent slide-over sidebar.',
+    platformNote: 'Instant apply',
   },
 ] as const;
 

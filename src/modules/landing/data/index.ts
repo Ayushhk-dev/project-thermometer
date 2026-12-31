@@ -3,10 +3,12 @@ export {
   FEATURE_STATUS_LABELS,
   FREE_COMMITMENTS,
   HOW_IT_WORKS_STEPS,
+  V2_FEATURES,
   type FeatureId,
   type FeatureStatus,
   type IFeatureItem,
   type IHowItWorksStep,
+  type IV2FeatureItem,
 } from './features';
 export { FAQ_ITEMS, type IFaqItem } from './faq';
 export {

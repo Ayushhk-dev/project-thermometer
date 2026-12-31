@@ -8,6 +8,62 @@ import { Footer, Navbar } from '@/shared/layout';
 import { SkipLink } from '@/shared/ui';
 import { SITE_CONFIG } from '@/shared/constants/site';
 import { isDesktopEntryMode } from '@/shared/platform/desktop';
+import { registerPublicWebMcpTools } from '@/shared/platform/webmcp';
+
+const ROUTE_SEO: Record<string, { title: string; description: string; path: string }> = {
+  '/': {
+    title: 'Thermometer — Plan the work. Hold the focus. Make time count.',
+    description:
+      'Thermometer is a free, local-first study planner and Pomodoro timer for Web, Windows, and Android. Schedule tasks, track productivity analytics, and work without ads or accounts.',
+    path: '/',
+  },
+  '/download': {
+    title: 'Download Thermometer — Windows & Android Installers',
+    description:
+      'Download the free Windows x64 installer or Android APK for Thermometer. Local-first study timer, task scheduler, offline audio, and native Distraction Blocker.',
+    path: '/download',
+  },
+  '/privacy': {
+    title: 'Privacy Notice — Thermometer',
+    description:
+      'Thermometer collects zero tracking scripts, zero cookies, and requires no account. All timers, schedules, and analytics stay locally on your device.',
+    path: '/privacy',
+  },
+  '/app': {
+    title: 'Thermometer Workspace — Study Timer, Schedule & Analytics',
+    description:
+      'Launch the local-first Thermometer study timer, weekly task scheduler, analytics dashboard, offline audio mixer, and Workspaces right in your browser.',
+    path: '/app',
+  },
+};
+
+function SeoManager() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    registerPublicWebMcpTools();
+  }, []);
+
+  useEffect(() => {
+    const cleanPath = pathname.startsWith('/app') ? '/app' : pathname;
+    const meta = ROUTE_SEO[cleanPath] ?? ROUTE_SEO['/']!;
+    document.title = meta.title;
+
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', meta.description);
+
+    const canonicalUrl = `https://project-thermometer.vercel.app${meta.path}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', canonicalUrl);
+  }, [pathname]);
+
+  return null;
+}
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -43,6 +99,7 @@ export function App() {
     return (
       <div className="flex min-h-svh flex-col bg-[var(--bg-void)] text-[var(--ink-primary)]">
         <SkipLink />
+        <SeoManager />
         <ScrollManager />
         <Routes>
           <Route path={`${SITE_CONFIG.routes.studyApp}/*`} element={<StudyDashboardRoutes />} />
@@ -59,6 +116,7 @@ export function App() {
       <div inert={menuOpen}>
         <SkipLink />
       </div>
+      <SeoManager />
       <ScrollManager />
       <Navbar menuOpen={menuOpen} onMenuOpenChange={setMenuOpen} />
       <div inert={menuOpen} className="flex-1">

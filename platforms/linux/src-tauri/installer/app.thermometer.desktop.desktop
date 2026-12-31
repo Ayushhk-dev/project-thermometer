@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Thermometer
+Comment=Calm local-first study timer, schedule, and focus workspace
+Exec=thermometer %U
+Icon=thermometer
+Terminal=false
+Type=Application
+Categories=Education;Utility;Productivity;
+StartupWMClass=thermometer
+Keywords=pomodoro;study;timer;focus;schedule;

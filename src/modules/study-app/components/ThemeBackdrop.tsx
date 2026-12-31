@@ -163,13 +163,136 @@ export function ThemeBackdrop({
         </>
       ) : null}
 
+      {/* CRIMSON — Deep velvet dark red illumination */}
+      {themeId === 'crimson' ? (
+        <>
+          {showAtmosphere ? (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_54%_at_50%_18%,rgba(165,31,49,0.28),transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_58%_44%_at_82%_88%,rgba(104,18,32,0.34),transparent_74%)]" />
+            </>
+          ) : null}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,7,8,0.48)_0%,rgba(24,11,14,0.28)_50%,rgba(9,7,8,0.86)_100%)]" />
+        </>
+      ) : null}
+
+      {/* OBSIDIAN — True #000000 monochrome minimal */}
+      {themeId === 'obsidian' ? (
+        <>
+          {showAtmosphere ? (
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_46%_at_50%_40%,rgba(255,255,255,0.035),transparent_72%)]" />
+          ) : null}
+        </>
+      ) : null}
+
+      {/* ARCTIC — Frozen midnight blue & icy cyan */}
+      {themeId === 'arctic' ? (
+        <>
+          {showAtmosphere ? (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_76%_56%_at_28%_14%,rgba(101,217,242,0.18),transparent_68%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_68%_50%_at_76%_78%,rgba(50,141,181,0.26),transparent_74%)]" />
+            </>
+          ) : null}
+          {showArtwork ? (
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="xMidYMax slice"
+              className={cn(
+                'absolute inset-0 h-full w-full transition-opacity duration-500',
+                calmMode ? 'opacity-28' : isBreak ? 'opacity-36' : 'opacity-48',
+              )}
+            >
+              <path
+                d="M0 680 L210 560 L390 650 L620 510 L860 635 L1120 520 L1440 640 L1440 900 L0 900 Z"
+                fill="rgba(16,42,58,0.52)"
+              />
+              <path
+                d="M0 745 L280 655 L520 725 L790 620 L1060 710 L1440 660 L1440 900 L0 900 Z"
+                fill="rgba(11,29,42,0.78)"
+              />
+              <polygon points="240,0 520,0 380,620" fill="rgba(101,217,242,0.032)" />
+              <polygon points="940,0 1180,0 1050,620" fill="rgba(101,217,242,0.028)" />
+            </svg>
+          ) : null}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,19,29,0.44)_0%,rgba(7,19,29,0.22)_46%,rgba(7,19,29,0.82)_100%)]" />
+        </>
+      ) : null}
+
+      {/* SAKURA — Deep plum charcoal & soft rose dusk */}
+      {themeId === 'sakura' ? (
+        <>
+          {showAtmosphere ? (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_72%_52%_at_24%_20%,rgba(241,138,184,0.16),transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_64%_48%_at_78%_80%,rgba(183,91,135,0.22),transparent_72%)]" />
+            </>
+          ) : null}
+          {showArtwork ? (
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="xMidYMid slice"
+              className={cn(
+                'absolute inset-0 h-full w-full transition-opacity duration-500',
+                calmMode ? 'opacity-28' : isBreak ? 'opacity-36' : 'opacity-46',
+              )}
+            >
+              <g fill="rgba(241,138,184,0.22)">
+                <ellipse cx="190" cy="180" rx="6" ry="3.2" transform="rotate(-24 190 180)" />
+                <ellipse cx="340" cy="290" rx="4.8" ry="2.6" transform="rotate(18 340 290)" />
+                <ellipse cx="1180" cy="160" rx="5.5" ry="3" transform="rotate(-32 1180 160)" />
+                <ellipse cx="1290" cy="310" rx="4.5" ry="2.5" transform="rotate(26 1290 310)" />
+                <ellipse cx="1040" cy="420" rx="4" ry="2.2" transform="rotate(-14 1040 420)" />
+                <ellipse cx="260" cy="610" rx="5" ry="2.6" transform="rotate(34 260 610)" />
+                <ellipse cx="1220" cy="670" rx="5.2" ry="2.8" transform="rotate(-20 1220 670)" />
+              </g>
+            </svg>
+          ) : null}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,13,22,0.46)_0%,rgba(22,13,22,0.26)_48%,rgba(22,13,22,0.82)_100%)]" />
+        </>
+      ) : null}
+
+      {/* SOLAR — Dark gold, bronze & warm amber horizon */}
+      {themeId === 'solar' ? (
+        <>
+          {showAtmosphere ? (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_52%_at_50%_12%,rgba(255,179,77,0.20),transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_48%_at_50%_96%,rgba(184,121,50,0.24),transparent_72%)]" />
+            </>
+          ) : null}
+          {showArtwork ? (
+            <div className="absolute top-[12%] left-1/2 h-[380px] w-[380px] -translate-x-1/2 rounded-full border border-[rgba(255,179,77,0.08)] bg-[radial-gradient(circle,rgba(255,179,77,0.06)_0%,transparent_68%)]" />
+          ) : null}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,13,8,0.44)_0%,rgba(28,22,13,0.26)_48%,rgba(16,13,8,0.86)_100%)]" />
+        </>
+      ) : null}
+
+      {/* AMETHYST — Deep royal purple & soft lavender dusk */}
+      {themeId === 'amethyst' ? (
+        <>
+          {showAtmosphere ? (
+            <>
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_72%_54%_at_50%_10%,rgba(185,154,255,0.22),transparent_70%)]" />
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_50%_at_50%_95%,rgba(124,77,255,0.24),transparent_72%)]" />
+            </>
+          ) : null}
+          {showArtwork ? (
+            <div className="absolute top-[14%] left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full border border-[rgba(185,154,255,0.10)] bg-[radial-gradient(circle,rgba(185,154,255,0.08)_0%,rgba(124,77,255,0.04)_42%,transparent_70%)]" />
+          ) : null}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,7,20,0.44)_0%,rgba(20,13,36,0.26)_48%,rgba(11,7,20,0.86)_100%)]" />
+        </>
+      ) : null}
+
       {/* Subtle atmospheric break cool-down veil */}
       {isBreak ? (
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_65%_50%_at_50%_0%,var(--accent-break-soft),transparent_68%)]" />
       ) : null}
 
-      {/* Delicate inline SVG film grain (zero network requests) */}
-      {showAtmosphere ? <div className="atmosphere-grain absolute inset-0 opacity-[0.045]" /> : null}
+      {/* Delicate inline SVG film grain (zero network requests; disabled on pure Obsidian black) */}
+      {showAtmosphere && themeId !== 'obsidian' ? (
+        <div className="atmosphere-grain absolute inset-0 opacity-[0.045]" />
+      ) : null}
     </div>
   );
 }

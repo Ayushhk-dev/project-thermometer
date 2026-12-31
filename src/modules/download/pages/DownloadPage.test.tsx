@@ -18,6 +18,11 @@ describe('DownloadPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Linux' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Android APK' })).toBeInTheDocument();
     expect(screen.getAllByText('Coming Soon')).toHaveLength(1);
+    const linuxWorkflowLink = screen.getByRole('link', { name: /Linux Build Workflow/i });
+    expect(linuxWorkflowLink).toHaveAttribute(
+      'href',
+      'https://github.com/Ayushhk-dev/project-thermometer/actions/workflows/build-linux.yml',
+    );
     const androidLink = screen.getByRole('link', { name: /Download Android APK/i });
     expect(androidLink).toHaveAttribute('href', '/downloads/Thermometer-Android-v1.0.apk');
 
