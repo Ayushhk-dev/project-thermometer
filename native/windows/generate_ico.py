@@ -35,3 +35,5 @@ dir_entry = struct.pack(
 ico_path = ICONS_DIR / "icon.ico"
 ico_path.write_bytes(icon_dir + dir_entry + png_bytes)
 print(f"Wrote {ico_path} ({ico_path.stat().st_size} bytes)")
+
+# Windows ICO helper
