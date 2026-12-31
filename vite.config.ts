@@ -41,3 +41,4 @@ export default defineConfig(({ mode }) => ({
     css: false,
   },
 }));
+// Vite & Vitest config
