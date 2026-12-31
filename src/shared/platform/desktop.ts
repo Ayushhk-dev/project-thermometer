@@ -32,9 +32,24 @@ declare global {
   }
 }
 
+export type DesktopOs = 'windows' | 'linux' | 'macos' | 'web';
+
 export function isDesktopApp(): boolean {
   if (typeof window === 'undefined') return false;
   return typeof window.__TAURI_INTERNALS__?.invoke === 'function';
+}
+
+export function detectDesktopOs(): DesktopOs {
+  if (!isDesktopApp()) return 'web';
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent.toLowerCase() : '';
+  if (ua.includes('win')) return 'windows';
+  if (ua.includes('mac')) return 'macos';
+  if (ua.includes('linux') || ua.includes('x11') || ua.includes('wayland')) return 'linux';
+  return 'windows';
+}
+
+export function isLinuxDesktop(): boolean {
+  return detectDesktopOs() === 'linux';
 }
 
 /**

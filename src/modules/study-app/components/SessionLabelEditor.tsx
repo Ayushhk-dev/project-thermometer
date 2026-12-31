@@ -62,44 +62,48 @@ export function SessionLabelEditor({
             handleCancel();
           }
         }}
-        className="flex w-full max-w-md flex-col items-center gap-2 sm:flex-row"
+        className="w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-3 backdrop-blur-md sm:max-w-lg sm:rounded-none sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none"
         aria-label="Edit session subject and task"
       >
-        <input
-          ref={inputRef}
-          type="text"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          placeholder="Subject"
-          aria-label="Session subject"
-          maxLength={40}
-          className="h-11 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)] sm:h-9 sm:w-36"
-        />
-        <input
-          type="text"
-          value={task}
-          onChange={(e) => setTask(e.target.value)}
-          placeholder="Task (optional)"
-          aria-label="Session task"
-          maxLength={60}
-          className="h-11 w-full flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)] sm:h-9"
-        />
-        <div className="flex items-center gap-1.5">
-          <button
-            type="submit"
-            aria-label="Save session label"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--ink-primary)] text-[var(--ink-control-dark)] transition-colors duration-200 hover:bg-white sm:h-9 sm:w-9"
-          >
-            <Check className="h-4 w-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={handleCancel}
-            aria-label="Cancel editing session label"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-subtle)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] sm:h-9 sm:w-9"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:items-center">
+          <input
+            ref={inputRef}
+            type="text"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder="Subject"
+            aria-label="Session subject"
+            maxLength={40}
+            className="h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-well)] px-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)] sm:h-9 sm:w-40 sm:shrink-0 sm:bg-[var(--bg-surface)]"
+          />
+          <input
+            type="text"
+            value={task}
+            onChange={(e) => setTask(e.target.value)}
+            placeholder="Task (optional)"
+            aria-label="Session task"
+            maxLength={60}
+            className="h-10 w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-well)] px-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)] sm:h-9 sm:flex-1 sm:bg-[var(--bg-surface)]"
+          />
+          <div className="grid grid-cols-2 gap-2 pt-0.5 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-1.5 sm:pt-0">
+            <button
+              type="button"
+              onClick={handleCancel}
+              aria-label="Cancel editing session label"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] sm:h-9 sm:w-9"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+              <span className="sm:hidden">Cancel</span>
+            </button>
+            <button
+              type="submit"
+              aria-label="Save session label"
+              className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-[var(--ink-primary)] text-xs font-medium text-[var(--ink-control-dark)] transition-colors duration-200 hover:bg-white sm:h-9 sm:w-9"
+            >
+              <Check className="h-4 w-4" aria-hidden="true" />
+              <span className="sm:hidden">Save</span>
+            </button>
+          </div>
         </div>
       </form>
     );

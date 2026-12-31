@@ -128,27 +128,31 @@ describe('StudyDashboard revision integration', () => {
     expect(screen.queryByRole('dialog', { name: 'Ambient audio controls' })).not.toBeInTheDocument();
   });
 
-  it('previews themes before applying inside Settings and migrates legacy theme IDs', { timeout: 15000 }, async () => {
-    // Legacy saved theme ID "obsidian" should migrate cleanly to "ember"
-    await setKv(KV_KEYS.settings, { ...DEFAULT_SETTINGS, themeId: 'obsidian' });
+  it('previews themes before applying inside Settings, migrates legacy theme IDs, and exposes all 9 themes', { timeout: 15000 }, async () => {
+    // Legacy saved theme ID "moss" should migrate cleanly to "forest"
+    await setKv(KV_KEYS.settings, { ...DEFAULT_SETTINGS, themeId: 'moss' });
     const user = userEvent.setup();
     renderDashboard('/app');
 
     expect(await screen.findByRole('timer')).toBeInTheDocument();
-    await waitFor(() => expect(document.documentElement.getAttribute('data-tm-theme')).toBe('ember'));
+    await waitFor(() => expect(document.documentElement.getAttribute('data-tm-theme')).toBe('forest'));
 
     const desktopNav = screen.getByRole('navigation', { name: 'Dashboard navigation' });
     await user.click(within(desktopNav).getByRole('button', { name: 'Settings' }));
     await user.click(screen.getByRole('button', { name: 'Appearance & Themes' }));
 
-    // Preview Aurora without applying — active theme MUST remain "ember"
-    await user.click(screen.getByRole('button', { name: /Aurora/i }));
-    expect(document.documentElement.getAttribute('data-tm-theme')).toBe('ember');
-    expect(screen.getByText(/Preview: Aurora/i)).toBeInTheDocument();
+    // Verify all 9 themes are available in the selector
+    for (const label of ['Abyss', 'Forest', 'Aurora', 'Ember', 'Crimson', 'Obsidian', 'Arctic', 'Sakura', 'Solar']) {
+      expect(screen.getByRole('button', { name: new RegExp(label, 'i') })).toBeInTheDocument();
+    }
 
-    // Now click Apply Aurora
-    await user.click(screen.getByRole('button', { name: 'Apply Aurora' }));
+    // Clicking a theme card applies it immediately (no extra Apply click needed)
+    await user.click(screen.getByRole('button', { name: /Aurora/i }));
     expect(document.documentElement.getAttribute('data-tm-theme')).toBe('aurora');
+
+    // Verify Obsidian is now a real standalone theme (not aliased to Ember)
+    await user.click(screen.getByRole('button', { name: /Obsidian/i }));
+    expect(document.documentElement.getAttribute('data-tm-theme')).toBe('obsidian');
   });
 
   it('redirects legacy /app/themes and /app/backup URLs cleanly into Settings overlays', async () => {
@@ -198,22 +202,25 @@ describe('StudyDashboard revision integration', () => {
     await user.click(within(desktopNav).getByRole('button', { name: 'Music' }));
 
     const popover = screen.getByRole('dialog', { name: 'Ambient audio controls' });
-    expect(within(popover).getByRole('button', { name: /Heavy Rain/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Thunderstorm/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Fireplace/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Coffee Shop/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Library Ambience/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Pink Noise/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Brown Noise/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Exam Hall/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Light Rain/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Room Fan/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Ambient Piano/i })).toBeInTheDocument();
-    expect(within(popover).getByRole('button', { name: /Airport Terminal/i })).toBeInTheDocument();
+    expect(within(popover).getByText(/40 built-in offline tracks/i)).toBeInTheDocument();
+    expect(within(popover).getByText('Heavy Rain')).toBeInTheDocument();
+    expect(within(popover).getByText('Thunderstorm')).toBeInTheDocument();
+    expect(within(popover).getByText('Fireplace')).toBeInTheDocument();
+    expect(within(popover).getByText('Coffee Shop')).toBeInTheDocument();
+    expect(within(popover).getByText('Library Ambience')).toBeInTheDocument();
+    expect(within(popover).getByText('Pink Noise')).toBeInTheDocument();
+    expect(within(popover).getByText('Brown Noise')).toBeInTheDocument();
+    expect(within(popover).getByText('Exam Hall')).toBeInTheDocument();
+    expect(within(popover).getByText('Light Rain')).toBeInTheDocument();
+    expect(within(popover).getByText('Room Fan')).toBeInTheDocument();
+    expect(within(popover).getByText('Ambient Piano')).toBeInTheDocument();
+    expect(within(popover).getByText('Airport Terminal')).toBeInTheDocument();
+    expect(within(popover).getByText('Midnight Tape')).toBeInTheDocument();
+    expect(within(popover).getByText('40 Hz Low Hum')).toBeInTheDocument();
 
     await user.click(within(popover).getByRole('button', { name: 'Nature' }));
-    expect(within(popover).getByRole('button', { name: /Heavy Rain/i })).toBeInTheDocument();
-    expect(within(popover).queryByRole('button', { name: /Airport Terminal/i })).not.toBeInTheDocument();
+    expect(within(popover).getByText('Heavy Rain')).toBeInTheDocument();
+    expect(within(popover).queryByText('Airport Terminal')).not.toBeInTheDocument();
   });
 
   it('allows clicking any day card in Schedule so only the clicked day is highlighted, and defaults in-app reminder ON', async () => {

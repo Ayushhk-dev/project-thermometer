@@ -3,6 +3,7 @@ import {
   Bell,
   Check,
   Clock,
+  Coffee,
   DatabaseBackup,
   Download,
   HardDrive,
@@ -10,6 +11,7 @@ import {
   Palette,
   Pause,
   Play,
+  RefreshCw,
   SlidersHorizontal,
   Trash2,
   Upload,
@@ -31,6 +33,8 @@ import { checkPersistentStorage, requestPersistentStorage } from '../storage/db'
 import { toLocalDateKey } from '../engine/streaks';
 import { THEMES, getThemeDefinition } from '../themes/themes';
 import { AMBIENT_CHANNELS } from '../audio/noiseEngine';
+import { SyncDevicesSection } from './SyncDevicesSection';
+import { SmartBreakSettingsSection } from './SmartBreakSettingsSection';
 import {
   BACKUP_SCHEMA_VERSION,
   type DensityId,
@@ -54,6 +58,8 @@ const TABS: readonly { id: SettingsTabId; label: string; icon: typeof SlidersHor
   { id: 'notifications', label: 'Notifications', icon: Bell },
   { id: 'sound', label: 'Sound & Audio', icon: Volume2 },
   { id: 'focus', label: 'Focus Behaviour', icon: Maximize2 },
+  { id: 'smart-break', label: 'Smart Break', icon: Coffee },
+  { id: 'sync', label: 'Sync Devices', icon: RefreshCw },
 ];
 
 function NumberField({
@@ -666,7 +672,13 @@ export function SettingsPanel() {
                       key={theme.id}
                       type="button"
                       aria-pressed={isPreviewed}
-                      onClick={() => setPreviewThemeId(theme.id)}
+                      onClick={() => {
+                        setPreviewThemeId(theme.id);
+                        updateSettings({
+                          themeId: theme.id,
+                          fontStyle: theme.defaultFontStyle,
+                        });
+                      }}
                       className={cn(
                         'flex min-w-0 flex-col overflow-hidden rounded-xl border text-left transition-colors',
                         isPreviewed
@@ -1173,6 +1185,12 @@ export function SettingsPanel() {
               />
             </div>
           ) : null}
+
+          {/* SMART BREAK */}
+          {settingsTab === 'smart-break' ? <SmartBreakSettingsSection /> : null}
+
+          {/* SYNC DEVICES */}
+          {settingsTab === 'sync' ? <SyncDevicesSection showToast={showToast} /> : null}
         </div>
       </div>
     </div>

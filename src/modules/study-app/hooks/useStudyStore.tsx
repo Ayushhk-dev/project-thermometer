@@ -151,6 +151,11 @@ export interface IStudyStoreValue {
     mode: ImportMode,
     overwriteSettings?: boolean,
   ) => Promise<IImportSummary>;
+  applySyncedData: (data: {
+    tasks: IScheduleTask[];
+    sessions: IFocusSessionRecord[];
+    settings: IAppSettings;
+  }) => Promise<void>;
   clearEverything: () => Promise<void>;
 }
 
@@ -1102,6 +1107,27 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
     [commitSessions, runPersist],
   );
 
+  const applySyncedData = useCallback(
+    async (data: {
+      tasks: IScheduleTask[];
+      sessions: IFocusSessionRecord[];
+      settings: IAppSettings;
+    }) => {
+      const nextRecordedIds = Array.from(new Set(data.sessions.map((s) => s.id))).slice(-500);
+      await replaceAllData({
+        sessions: data.sessions,
+        tasks: data.tasks,
+        settings: data.settings,
+        recordedSessionIds: nextRecordedIds,
+      });
+      recordedIdsRef.current = new Set(nextRecordedIds);
+      commitSessions(data.sessions);
+      commitTasks(data.tasks);
+      commitSettings(data.settings, false);
+    },
+    [commitSessions, commitSettings, commitTasks],
+  );
+
   // Backup import & clear (atomic transaction, latest refs, idle timer sync, permission safety)
   const importBackup = useCallback(
     async (
@@ -1276,11 +1302,13 @@ export function StudyStoreProvider({ children }: { children: ReactNode }) {
       removeSession,
       updateSessionLabel,
       importBackup,
+      applySyncedData,
       clearEverything,
     }),
     [
       activeOverlay,
       addTask,
+      applySyncedData,
       audio,
       backend,
       breakTimer,

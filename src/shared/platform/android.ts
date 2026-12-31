@@ -70,11 +70,11 @@ function buildReminderBody(payload: ITaskNotificationPayload): string {
   return 'Your focus session is scheduled to start now. Open Thermometer and begin your focus session.';
 }
 
-export async function configureAndroidStatusBar(): Promise<void> {
+export async function configureAndroidStatusBar(colorHex = '#04090A'): Promise<void> {
   if (!isAndroidNative()) return;
   try {
     await StatusBar.setStyle({ style: Style.Dark });
-    await StatusBar.setBackgroundColor({ color: '#04090A' });
+    await StatusBar.setBackgroundColor({ color: colorHex });
   } catch {
     // Non-fatal on older WebViews or emulators.
   }

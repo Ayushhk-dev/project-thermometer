@@ -62,19 +62,110 @@ export const THEMES: readonly IThemeDefinition[] = [
     previewInk: '#f5efe7',
     previewMuted: '#a89986',
   },
+  {
+    id: 'crimson',
+    name: 'Crimson',
+    atmosphere: 'Deep velvet dark',
+    description: 'Deep crimson shadows with controlled scarlet highlights, dramatic contrast, and a clean precision ring.',
+    dialVariant: 'ring',
+    defaultFontStyle: 'sans',
+    previewVoid: '#090708',
+    previewSurface: 'rgba(40, 16, 21, 0.86)',
+    previewAccent: '#e83c4d',
+    previewAccentSoft: 'rgba(232, 60, 77, 0.16)',
+    previewSecondaryGlow: 'rgba(165, 31, 49, 0.34)',
+    previewInk: '#f5ecee',
+    previewMuted: '#a99a9d',
+  },
+  {
+    id: 'obsidian',
+    name: 'Obsidian',
+    atmosphere: 'Pure monochrome black',
+    description: 'True #000000 black surfaces, crisp grayscale hierarchy, and zero color distractions.',
+    dialVariant: 'ring',
+    defaultFontStyle: 'sans',
+    previewVoid: '#000000',
+    previewSurface: 'rgba(17, 17, 17, 0.94)',
+    previewAccent: '#dadada',
+    previewAccentSoft: 'rgba(218, 218, 218, 0.14)',
+    previewSecondaryGlow: 'rgba(146, 146, 146, 0.18)',
+    previewInk: '#f2f2f2',
+    previewMuted: '#858585',
+  },
+  {
+    id: 'arctic',
+    name: 'Arctic',
+    atmosphere: 'Frozen midnight blue',
+    description: 'Glacial midnight blue depth with icy cyan illumination and a luminous halo dial.',
+    dialVariant: 'halo',
+    defaultFontStyle: 'sans',
+    previewVoid: '#07131d',
+    previewSurface: 'rgba(16, 42, 58, 0.84)',
+    previewAccent: '#65d9f2',
+    previewAccentSoft: 'rgba(101, 217, 242, 0.16)',
+    previewSecondaryGlow: 'rgba(50, 141, 181, 0.34)',
+    previewInk: '#e8f7fc',
+    previewMuted: '#91aebb',
+  },
+  {
+    id: 'sakura',
+    name: 'Sakura',
+    atmosphere: 'Muted dusk blossom',
+    description: 'Deep plum charcoal softened by restrained rose accents and calm dusk light.',
+    dialVariant: 'ring',
+    defaultFontStyle: 'sans',
+    previewVoid: '#160d16',
+    previewSurface: 'rgba(48, 32, 51, 0.86)',
+    previewAccent: '#f18ab8',
+    previewAccentSoft: 'rgba(241, 138, 184, 0.16)',
+    previewSecondaryGlow: 'rgba(183, 91, 135, 0.32)',
+    previewInk: '#f9edf3',
+    previewMuted: '#b5a0ad',
+  },
+  {
+    id: 'solar',
+    name: 'Solar',
+    atmosphere: 'Dark gold horizon',
+    description: 'Warm bronze and dark gold surfaces lit by restrained amber glow and a soft solar halo.',
+    dialVariant: 'halo',
+    defaultFontStyle: 'sans',
+    previewVoid: '#100d08',
+    previewSurface: 'rgba(42, 33, 21, 0.86)',
+    previewAccent: '#ffb34d',
+    previewAccentSoft: 'rgba(255, 179, 77, 0.16)',
+    previewSecondaryGlow: 'rgba(184, 121, 50, 0.34)',
+    previewInk: '#fff4e4',
+    previewMuted: '#b6a58d',
+  },
+  {
+    id: 'amethyst',
+    name: 'Amethyst',
+    atmosphere: 'Velvet lavender dusk',
+    description: 'Deep royal purple glass illuminated by soft luminous lavender highlights and a calm halo dial.',
+    dialVariant: 'halo',
+    defaultFontStyle: 'sans',
+    previewVoid: '#0b0714',
+    previewSurface: 'rgba(31, 20, 53, 0.86)',
+    previewAccent: '#b99aff',
+    previewAccentSoft: 'rgba(185, 154, 255, 0.16)',
+    previewSecondaryGlow: 'rgba(124, 77, 255, 0.34)',
+    previewInk: '#f4effc',
+    previewMuted: '#a494c2',
+  },
 ] as const;
 
 const LEGACY_THEME_MAP: Record<LegacyThemeId, ThemeId> = {
   abyssal: 'abyss',
   moss: 'forest',
   slate: 'aurora',
-  obsidian: 'ember',
 };
+
+const VALID_THEME_IDS = new Set<string>(THEMES.map((theme) => theme.id));
 
 export function normalizeThemeId(value: unknown): ThemeId | null {
   if (typeof value !== 'string') return null;
-  if (value === 'abyss' || value === 'forest' || value === 'aurora' || value === 'ember') {
-    return value;
+  if (VALID_THEME_IDS.has(value)) {
+    return value as ThemeId;
   }
   if (value in LEGACY_THEME_MAP) {
     return LEGACY_THEME_MAP[value as LegacyThemeId];

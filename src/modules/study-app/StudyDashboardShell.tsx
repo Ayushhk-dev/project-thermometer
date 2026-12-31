@@ -5,7 +5,10 @@ import { Theme } from '@astryxdesign/core/theme';
 import { neutralTheme } from '@astryxdesign/theme-neutral/built';
 import { StudyStoreProvider, useStudyStore } from './hooks/useStudyStore';
 import { DashboardNav } from './components/DashboardNav';
+import { DashboardSidebar } from './components/DashboardSidebar';
+import { QuickCaptureModal } from './components/QuickCaptureModal';
 import { ReminderBanner } from './components/ReminderBanner';
+import { AndroidOnboardingOverlay } from './onboarding/AndroidOnboardingOverlay';
 import { ThemeBackdrop } from './components/ThemeBackdrop';
 import { SettingsPanel } from './components/SettingsPanel';
 import { MusicPopover } from './components/MusicPopover';
@@ -13,9 +16,20 @@ import { FocusView } from './views/FocusView';
 import { BreakView } from './views/BreakView';
 import { AnalyticsView } from './views/AnalyticsView';
 import { ScheduleView } from './views/ScheduleView';
-import { ThermometerLogo } from '@/shared/ui';
-import { SITE_CONFIG } from '@/shared/constants/site';
-import { isDesktopApp, isDesktopEntryMode, registerDesktopEventListener } from '@/shared/platform/desktop';
+import { FocusTogetherView } from './views/FocusTogetherView';
+import { DistractionBlockerView } from './views/DistractionBlockerView';
+import { WorkspaceView } from './views/WorkspaceView';
+import { WorkspaceTimerView } from './views/WorkspaceTimerView';
+import { saveActiveWorkspaceId } from './engine/workspace';
+import { getThemeDefinition } from './themes/themes';
+import { BLOCKER_KV_KEY, sanitizeBlockerState, type IBlockerState } from './engine/blockerPolicy';
+import { getKv } from './storage/db';
+import { isDesktopApp, registerDesktopEventListener } from '@/shared/platform/desktop';
+import {
+  getBlockerPlatform,
+  registerBlockerAttemptListener,
+  syncNativeBlockerMonitor,
+} from '@/shared/platform/blockerBridge';
 import {
   configureAndroidStatusBar,
   isAndroidNative,
@@ -41,6 +55,8 @@ function DashboardShellInner() {
     focusTimer,
     breakTimer,
     settings,
+    sessions,
+    tasks,
     openSettings,
     toggleSettings,
     toggleMusic,
@@ -56,11 +72,36 @@ function DashboardShellInner() {
     activeOverlay,
   } = useStudyStore();
   const [moreOpen, setMoreOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [quickCaptureOpen, setQuickCaptureOpen] = useState(false);
   const startRedirectDoneRef = useRef(false);
 
   const normalizedPath = location.pathname.replace(/\/+$/, '');
   const isBreakRoute = normalizedPath === '/app/break';
   const isFocusRoute = normalizedPath === '/app';
+  const isWorkspaceRoute = normalizedPath.startsWith('/app/workspace');
+  const isTogetherRoute = normalizedPath.startsWith('/app/together');
+  const isBlockerRoute = normalizedPath.startsWith('/app/blocker');
+
+  // Ctrl+Shift+Alt toggles Quick Capture inside the workspace.
+  useEffect(() => {
+    if (!ready) return;
+    const onShortcut = (event: KeyboardEvent) => {
+      if (event.repeat) return;
+      const isModifierChord =
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.altKey &&
+        !event.metaKey &&
+        (event.key === 'Control' || event.key === 'Shift' || event.key === 'Alt');
+      if (isModifierChord) {
+        event.preventDefault();
+        setQuickCaptureOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onShortcut);
+    return () => window.removeEventListener('keydown', onShortcut);
+  }, [ready]);
 
   // Calm keyboard shortcuts on Focus & Break (ignored while typing or using modifier keys).
   useEffect(() => {
@@ -94,7 +135,7 @@ function DashboardShellInner() {
         }
       } else if (key === 'f' && activeOverlay === 'none' && !moreOpen) {
         event.preventDefault();
-        if (!isFocusRoute) navigate('/app');
+        if (!isFocusRoute && !isWorkspaceRoute) navigate('/app');
         void toggleFocusMode();
       } else if (key === 'm' && !focusMode && !moreOpen) {
         event.preventDefault();
@@ -114,6 +155,7 @@ function DashboardShellInner() {
     focusTimer.status,
     isBreakRoute,
     isFocusRoute,
+    isWorkspaceRoute,
     moreOpen,
     navigate,
     pauseBreak,
@@ -140,6 +182,13 @@ function DashboardShellInner() {
       toggleMusic();
     }
   }, [activeOverlay, navigate, normalizedPath, openSettings, ready, toggleMusic]);
+
+  // Clear active workspace marker when navigating back to the normal Home dashboard.
+  useEffect(() => {
+    if (isFocusRoute) {
+      saveActiveWorkspaceId(null);
+    }
+  }, [isFocusRoute]);
 
   // Honor user-chosen default start screen once on initial dashboard mount.
   useEffect(() => {
@@ -168,13 +217,80 @@ function DashboardShellInner() {
     };
   }, [navigate, ready]);
 
-  // Configure Android status bar, notification taps, and hardware back button.
+  // Scope platform-specific CSS (e.g. compact Android-only Settings typography).
+  useEffect(() => {
+    if (isAndroidNative()) {
+      document.documentElement.setAttribute('data-tm-platform', 'android');
+    } else if (isDesktopApp()) {
+      document.documentElement.setAttribute('data-tm-platform', 'windows');
+    } else {
+      document.documentElement.removeAttribute('data-tm-platform');
+    }
+  }, []);
+
+  // Global native blocker monitor sync strictly gated by normal running Focus sessions
+  // (never active during idle, paused, or breaks).
+  useEffect(() => {
+    if (!ready) return;
+    const platform = getBlockerPlatform();
+    if (platform === 'web') return;
+
+    const focusRunning = focusTimer.status === 'running' && focusTimer.kind === 'focus';
+    void getKv<IBlockerState>(BLOCKER_KV_KEY).then((raw) => {
+      const blocker = sanitizeBlockerState(raw);
+      const overrideActive =
+        blocker.manualOverrideUntilMs !== null && blocker.manualOverrideUntilMs > Date.now();
+      const blockedProcesses = blocker.selectedApps
+        .filter((a) => a.enabled && (a.platform === 'windows' || a.platform === 'linux'))
+        .map((a) => (a.processName ?? a.identifier).toLowerCase());
+      const blockedPackages = blocker.selectedApps
+        .filter((a) => a.enabled && a.platform === 'android')
+        .map((a) => (a.packageName ?? a.identifier).toLowerCase());
+      const hasTargets =
+        platform === 'android' ? blockedPackages.length > 0 : blockedProcesses.length > 0;
+      const shouldMonitor = focusRunning && blocker.focusLockEnabled && !overrideActive && hasTargets;
+      void syncNativeBlockerMonitor({
+        active: shouldMonitor,
+        blockedProcesses,
+        blockedPackages,
+      });
+    });
+  }, [focusTimer.kind, focusTimer.status, ready]);
+
+  // Configure Android status bar (synced to active theme), notification taps, blocker redirects, and hardware back button.
   useEffect(() => {
     if (!ready || !isAndroidNative()) return;
-    void configureAndroidStatusBar();
+    const theme = getThemeDefinition(settings.themeId);
+    void configureAndroidStatusBar(theme.previewVoid);
+  }, [ready, settings.themeId]);
+
+  // Also redirect desktop (Windows / Linux) to /app/blocker when a blocked attempt arrives during Focus.
+  useEffect(() => {
+    if (!ready || !isDesktopApp()) return;
+    let disposed = false;
+    let unlistenBlocker: (() => void) | null = null;
+    void registerBlockerAttemptListener(() => {
+      if (focusTimer.status !== 'running' || focusTimer.kind !== 'focus') return;
+      if (!location.pathname.startsWith('/app/blocker')) {
+        navigate('/app/blocker');
+      }
+    }).then((fn) => {
+      if (!fn) return;
+      if (disposed) fn();
+      else unlistenBlocker = fn;
+    });
+    return () => {
+      disposed = true;
+      unlistenBlocker?.();
+    };
+  }, [focusTimer.kind, focusTimer.status, location.pathname, navigate, ready]);
+
+  useEffect(() => {
+    if (!ready || !isAndroidNative()) return;
 
     let disposed = false;
     let unlistenTap: (() => void) | null = null;
+    let unlistenBlocker: (() => void) | null = null;
     let unlistenLifecycle: (() => void) | null = null;
 
     void registerAndroidNotificationTapListener(() => {
@@ -185,8 +301,27 @@ function DashboardShellInner() {
       else unlistenTap = fn;
     });
 
+    void registerBlockerAttemptListener(() => {
+      if (focusTimer.status !== 'running' || focusTimer.kind !== 'focus') return;
+      if (!location.pathname.startsWith('/app/blocker')) {
+        navigate('/app/blocker');
+      }
+    }).then((fn) => {
+      if (!fn) return;
+      if (disposed) fn();
+      else unlistenBlocker = fn;
+    });
+
     void registerAndroidLifecycleListeners({
       onBackButton: () => {
+        if (quickCaptureOpen) {
+          setQuickCaptureOpen(false);
+          return true;
+        }
+        if (sidebarOpen) {
+          setSidebarOpen(false);
+          return true;
+        }
         if (moreOpen) {
           setMoreOpen(false);
           return true;
@@ -209,9 +344,10 @@ function DashboardShellInner() {
     return () => {
       disposed = true;
       unlistenTap?.();
+      unlistenBlocker?.();
       unlistenLifecycle?.();
     };
-  }, [activeOverlay, closeOverlays, exitFocusMode, focusMode, moreOpen, navigate, ready]);
+  }, [activeOverlay, closeOverlays, exitFocusMode, focusMode, focusTimer.kind, focusTimer.status, location.pathname, moreOpen, navigate, quickCaptureOpen, ready, sidebarOpen]);
 
   return (
     <div className="dashboard-shell relative flex min-h-svh w-full flex-col">
@@ -225,37 +361,33 @@ function DashboardShellInner() {
 
       <ReminderBanner />
 
-      {/* Minimal top-left identity & return link (hidden in Focus Mode) */}
+      {/* Minimal top-left sidebar trigger (logo & brand live inside the sidebar) */}
       {!focusMode ? (
         <div
           inert={moreOpen}
           className={cn(
-            'z-20 flex items-center gap-3',
-            isFocusRoute || isBreakRoute
+            'flex items-center gap-2',
+            sidebarOpen ? 'z-50' : 'z-20',
+            isFocusRoute || isBreakRoute || isTogetherRoute || isWorkspaceRoute || isBlockerRoute
               ? 'fixed top-3 left-4 sm:top-4 sm:left-5 xl:left-8'
-              : 'sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-nav)] px-4 py-2.5 backdrop-blur-md sm:px-5 xl:px-8',
+              : 'sticky top-0 border-b border-[var(--border-subtle)] bg-[var(--surface-nav)] px-4 py-2.5 sm:px-5 xl:px-8',
           )}
         >
-          <Link
-            to={isFocusRoute ? (isDesktopEntryMode() ? '/app' : SITE_CONFIG.routes.home) : '/app'}
-            aria-label={
-              isFocusRoute
-                ? isDesktopEntryMode()
-                  ? 'Thermometer Focus'
-                  : 'Back to Thermometer home'
-                : 'Back to Focus timer'
-            }
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 py-1.5 text-[var(--ink-secondary)] transition-colors duration-200 hover:bg-[var(--accent-teal-soft)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-teal)]"
-          >
-            {isFocusRoute ? (
-              <ThermometerLogo size="sm" />
-            ) : (
-              <>
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span className="text-xs font-medium">Focus</span>
-              </>
-            )}
-          </Link>
+          <DashboardSidebar
+            open={sidebarOpen}
+            onOpenChange={setSidebarOpen}
+            onOpenQuickCapture={() => setQuickCaptureOpen(true)}
+          />
+          {!isFocusRoute && !isBreakRoute && !isTogetherRoute && !isWorkspaceRoute && !isBlockerRoute ? (
+            <Link
+              to="/app"
+              aria-label="Back to Focus timer"
+              className="inline-flex min-h-9 items-center gap-2 rounded-lg px-2 py-1 text-[var(--ink-secondary)] transition-colors duration-200 hover:bg-[var(--accent-teal-soft)] hover:text-[var(--ink-primary)]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <span className="text-xs font-medium">Focus</span>
+            </Link>
+          ) : null}
         </div>
       ) : null}
 
@@ -280,6 +412,10 @@ function DashboardShellInner() {
               <Route path="break" element={<BreakView />} />
               <Route path="analytics" element={<AnalyticsView />} />
               <Route path="schedule" element={<ScheduleView />} />
+              <Route path="blocker" element={<DistractionBlockerView />} />
+              <Route path="workspace" element={<WorkspaceView />} />
+              <Route path="workspace/:workspaceId" element={<WorkspaceTimerView />} />
+              <Route path="together" element={<FocusTogetherView />} />
               <Route path="*" element={<FocusView />} />
             </Routes>
           </div>
@@ -290,11 +426,25 @@ function DashboardShellInner() {
       {ready && !focusMode ? (
         <>
           <SettingsPanel />
-          <MusicPopover />
+          <MusicPopover centered={isTogetherRoute || isWorkspaceRoute} />
         </>
       ) : null}
 
-      {!focusMode ? <DashboardNav moreOpen={moreOpen} onMoreOpenChange={setMoreOpen} /> : null}
+      {ready ? (
+        <QuickCaptureModal open={quickCaptureOpen} onClose={() => setQuickCaptureOpen(false)} />
+      ) : null}
+
+      {ready && (isAndroidNative() || isDesktopApp()) ? (
+        <AndroidOnboardingOverlay
+          hasExistingUserData={
+            sessions.length > 0 || tasks.length > 0 || settings.themeId !== 'abyss'
+          }
+        />
+      ) : null}
+
+      {!focusMode && !isTogetherRoute && !isWorkspaceRoute && !isBlockerRoute ? (
+        <DashboardNav moreOpen={moreOpen} onMoreOpenChange={setMoreOpen} />
+      ) : null}
     </div>
   );
 }

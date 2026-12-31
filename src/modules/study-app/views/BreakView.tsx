@@ -1,9 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import { useStudyStore } from '../hooks/useStudyStore';
 import { formatCountdown, getRemainingMs, getTimerProgress } from '../engine/timer';
+import {
+  BREAK_ACTIVITIES,
+  loadSmartBreakState,
+} from '../engine/smartBreak';
 import { getThemeDefinition } from '../themes/themes';
 import { TimerDial } from '../components/TimerDial';
 import { buttonClasses } from '@/shared/ui';
@@ -33,6 +37,15 @@ export function BreakView() {
   }, [prepareBreakFromFocus]);
 
   const theme = getThemeDefinition(settings.themeId);
+  const [smartBreak, setSmartBreak] = useState(() => loadSmartBreakState());
+  const [activityIdx, setActivityIdx] = useState(smartBreak.activityIndex);
+  useEffect(() => {
+    const syncSmartBreak = () => setSmartBreak(loadSmartBreakState());
+    syncSmartBreak();
+    window.addEventListener('focus', syncSmartBreak);
+    return () => window.removeEventListener('focus', syncSmartBreak);
+  }, []);
+  const suggestedActivity = BREAK_ACTIVITIES[activityIdx % BREAK_ACTIVITIES.length]!;
   const remainingMs = getRemainingMs(breakTimer, nowMs);
   const progress = getTimerProgress(breakTimer, nowMs);
   const focusRemaining = getRemainingMs(focusTimer, nowMs);
@@ -67,10 +80,7 @@ export function BreakView() {
       <h1 className="sr-only">Break timer</h1>
       <div className="flex w-full max-w-xl flex-col items-center text-center">
         {/* Short / Long break selector (Astryx SegmentedControl) */}
-        <div
-          aria-describedby={breakTimer.status === 'running' ? 'break-type-locked-note' : undefined}
-          className="mb-6"
-        >
+        <div className="mb-6">
           <SegmentedControl
             label="Break duration type"
             value={breakTimer.kind === 'long-break' ? 'long-break' : 'short-break'}
@@ -93,11 +103,6 @@ export function BreakView() {
             />
           </SegmentedControl>
         </div>
-        {breakTimer.status === 'running' ? (
-          <p id="break-type-locked-note" className="-mt-4 mb-4 text-[11px] text-[var(--ink-muted)]">
-            Pause or reset to switch break length.
-          </p>
-        ) : null}
 
         <TimerDial
           remainingMs={remainingMs}
@@ -179,6 +184,25 @@ export function BreakView() {
             </span>
           </div>
         </div>
+
+        {/* Optional guided break activity (no medical claims, click to cycle) */}
+        {smartBreak.settings.showGuidedActivities ? (
+          <button
+            type="button"
+            onClick={() => setActivityIdx((i) => (i + 1) % BREAK_ACTIVITIES.length)}
+            className="mt-3 w-full max-w-sm rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-panel)]/70 px-4 py-2.5 text-left transition-colors hover:border-[var(--border-strong)]"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-medium text-[var(--accent-break)]">
+                {suggestedActivity.label}
+              </span>
+              <span className="text-[10px] text-[var(--ink-muted)]">Tap for next</span>
+            </div>
+            <p className="mt-0.5 text-[11px] text-[var(--ink-secondary)]">
+              {suggestedActivity.description}
+            </p>
+          </button>
+        ) : null}
 
         {/* Compact inline ambient sound bar */}
         <div

@@ -15,20 +15,40 @@ export const SITE_CONFIG = {
     privacy: '/privacy',
   },
   desktopApp: {
-    version: '0.1.0',
+    version: '2.0.0',
     supportedOs: 'Windows 10 / 11 (x64)',
-    installerFileName: 'Thermometer-Setup-x64.exe',
-    /** Real compiled Tauri 2 NSIS installer copied from platforms/windows/src-tauri/target/release/bundle/nsis/. */
-    windowsInstallerUrl: '/downloads/Thermometer-Setup-x64.exe' as string | null,
-    installerSizeLabel: '7.40 MB' as string | null,
+    installerFileName: 'thermometer_v2.0-setup.exe',
+    /** Hosted via GitHub Releases v2.0.0. */
+    windowsInstallerUrl:
+      'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0/thermometer_v2.0-setup.exe' as string | null,
+    installerSizeLabel: '7.67 MB' as string | null,
     codeSigned: false,
   },
   androidApp: {
-    version: '1.0',
+    version: '2.0.0',
     supportedOs: 'Android',
-    apkFileName: 'Thermometer-Android-v1.0.apk',
-    apkUrl: '/downloads/Thermometer-Android-v1.0.apk' as string | null,
-    apkSizeLabel: '10.63 MB' as string | null,
+    apkFileName: 'thermometer_v2.0-android.apk',
+    apkUrl:
+      'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0/thermometer_v2.0-android.apk' as string | null,
+    apkSizeLabel: '11.13 MB' as string | null,
+  },
+  linuxApp: {
+    version: '2.0.0',
+    supportedOs: 'Ubuntu 22.04+ / Debian 12+ / Fedora (x64)',
+    packageFormats: 'AppImage · .deb · .rpm',
+    packageFileName: 'Thermometer-Linux-x64.AppImage',
+    downloadUrl:
+      'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0/Thermometer-Linux-x64.AppImage' as string | null,
+    sizeLabel: '83.30 MB' as string | null,
+    debFileName: 'Thermometer-Linux-x64.deb',
+    debUrl:
+      'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0/Thermometer-Linux-x64.deb' as string | null,
+    debSizeLabel: '8.27 MB' as string | null,
+    rpmFileName: 'Thermometer-Linux-x64.rpm',
+    rpmUrl:
+      'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0/Thermometer-Linux-x64.rpm' as string | null,
+    rpmSizeLabel: '8.28 MB' as string | null,
+    workflowUrl: 'https://github.com/Ayushhk-dev/project-thermometer/actions/workflows/build-linux.yml',
   },
   assets: {
     heroBackground: '/images/underwater-hero.jpg',
@@ -42,11 +62,13 @@ export const SITE_CONFIG = {
   ] satisfies readonly INavItem[],
   featureLinks: [
     { id: 'focus-timer', title: 'Focus timer' },
+    { id: 'study-together', title: 'Study Together' },
+    { id: 'distraction-blocker', title: 'Distraction blocker' },
     { id: 'smart-scheduling', title: 'Smart scheduling' },
-    { id: 'atmospheric-themes', title: 'Atmospheric themes' },
-    { id: 'focus-sounds', title: 'Focus sounds' },
     { id: 'analytics', title: 'Analytics' },
     { id: 'session-history', title: 'Session history' },
     { id: 'customization', title: 'Customization' },
+    { id: 'atmospheric-themes', title: 'Atmospheric themes' },
+    { id: 'focus-sounds', title: 'Focus sounds' },
   ] as const,
 } as const;

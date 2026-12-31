@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { DownloadPage } from './DownloadPage';
 
 describe('DownloadPage', () => {
-  it('renders header, Coming Soon platforms, comparison table, and honest Windows build state', () => {
+  it('renders header, live v2.0.0 release downloads for Windows, Android, and Linux, and comparison table', () => {
     render(
       <MemoryRouter>
         <DownloadPage />
@@ -17,15 +17,26 @@ describe('DownloadPage', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Thermometer for Windows/i })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Linux' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Android APK' })).toBeInTheDocument();
-    expect(screen.getAllByText('Coming Soon')).toHaveLength(1);
-    const androidLink = screen.getByRole('link', { name: /Download Android APK/i });
-    expect(androidLink).toHaveAttribute('href', '/downloads/Thermometer-Android-v1.0.apk');
 
-    // Real compiled NSIS installer link is active
+    const base = 'https://github.com/Ayushhk-dev/project-thermometer/releases/download/v2.0.0';
+    const androidLink = screen.getByRole('link', { name: /Download Android APK/i });
+    expect(androidLink).toHaveAttribute('href', `${base}/thermometer_v2.0-android.apk`);
+
     const downloadLinks = screen.getAllByRole('link', { name: /Download for Windows/i });
     expect(downloadLinks.length).toBeGreaterThan(0);
-    expect(downloadLinks[0]).toHaveAttribute('href', '/downloads/Thermometer-Setup-x64.exe');
-    expect(screen.getAllByText(/7\.40 MB/i).length).toBeGreaterThan(0);
+    expect(downloadLinks[0]).toHaveAttribute('href', `${base}/thermometer_v2.0-setup.exe`);
+    expect(screen.getAllByText(/7\.67 MB/i).length).toBeGreaterThan(0);
+
+    const linuxLink = screen.getByRole('link', { name: /Download for Linux/i });
+    expect(linuxLink).toHaveAttribute('href', `${base}/Thermometer-Linux-x64.AppImage`);
+    expect(screen.getByRole('link', { name: /\.deb \(8\.27 MB\)/i })).toHaveAttribute(
+      'href',
+      `${base}/Thermometer-Linux-x64.deb`,
+    );
+    expect(screen.getByRole('link', { name: /\.rpm \(8\.28 MB\)/i })).toHaveAttribute(
+      'href',
+      `${base}/Thermometer-Linux-x64.rpm`,
+    );
     expect(screen.getByRole('link', { name: /Launch in Web/i })).toHaveAttribute('href', '/app');
 
     expect(screen.getByRole('heading', { level: 2, name: /Website vs Windows app/i })).toBeInTheDocument();

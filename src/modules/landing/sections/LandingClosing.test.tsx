@@ -30,7 +30,7 @@ describe('Closing sections: Free Forever, How It Works, FAQ, Final CTA', () => {
     render(<FaqSection />);
 
     const downloadTrigger = screen.getByRole('button', {
-      name: /Will a downloadable version be available\?/i,
+      name: /Is a downloadable version available\?/i,
     });
     expect(downloadTrigger).toHaveAttribute('aria-expanded', 'false');
 
@@ -39,7 +39,7 @@ describe('Closing sections: Free Forever, How It Works, FAQ, Final CTA', () => {
     const panelId = downloadTrigger.getAttribute('aria-controls');
     expect(panelId).toBeTruthy();
     expect(document.getElementById(panelId!)).toHaveTextContent(
-      /future plans, not current functionality/i,
+      /Windows \(x64\) and Android \(APK\)/i,
     );
 
     await user.click(downloadTrigger);

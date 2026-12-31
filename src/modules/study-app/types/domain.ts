@@ -1,6 +1,16 @@
-export type ThemeId = 'abyss' | 'forest' | 'aurora' | 'ember';
+export type ThemeId =
+  | 'abyss'
+  | 'forest'
+  | 'aurora'
+  | 'ember'
+  | 'crimson'
+  | 'obsidian'
+  | 'arctic'
+  | 'sakura'
+  | 'solar'
+  | 'amethyst';
 
-export type LegacyThemeId = 'abyssal' | 'obsidian' | 'slate' | 'moss';
+export type LegacyThemeId = 'abyssal' | 'slate' | 'moss';
 
 export type TimerStatus = 'idle' | 'running' | 'paused' | 'completed' | 'interrupted';
 
@@ -9,6 +19,7 @@ export type TimerKind = 'focus' | 'short-break' | 'long-break';
 export type SessionStatus = 'completed' | 'interrupted';
 
 export type NoiseChannelId =
+  // Existing 13
   | 'heavy-rain'
   | 'thunderstorm'
   | 'fireplace'
@@ -21,7 +32,40 @@ export type NoiseChannelId =
   | 'room-fan'
   | 'ambient-piano'
   | 'airport'
-  | 'white';
+  | 'white'
+  // Lo-fi (5)
+  | 'lofi-midnight-tape'
+  | 'lofi-rainy-desk'
+  | 'lofi-warm-rhodes'
+  | 'lofi-dusty-vinyl'
+  | 'lofi-slow-walk'
+  // Classical (4)
+  | 'classical-nocturne'
+  | 'classical-strings'
+  | 'classical-adagio'
+  | 'classical-harp'
+  // Noise & Nature (5)
+  | 'nature-rainfall'
+  | 'nature-monsoon'
+  | 'nature-river-stream'
+  | 'nature-forest-breeze'
+  | 'nature-canyon-wind'
+  // Ambient (4)
+  | 'ambient-deep-drift'
+  | 'ambient-orbital'
+  | 'ambient-cinema-pad'
+  | 'ambient-twilight-mist'
+  // Frequency-inspired (5)
+  | 'freq-40hz-hum'
+  | 'freq-174hz-calm'
+  | 'freq-285hz-soft'
+  | 'freq-432hz-warm'
+  | 'freq-528hz-glass'
+  // Additional Atmospheric (4)
+  | 'atmos-hearth-embers'
+  | 'atmos-ocean-waves'
+  | 'atmos-night-crickets'
+  | 'atmos-window-drizzle';
 
 export type DashboardRouteKey = 'focus' | 'break' | 'analytics' | 'schedule';
 
@@ -35,6 +79,8 @@ export type SettingsTabId =
   | 'notifications'
   | 'sound'
   | 'focus'
+  | 'smart-break'
+  | 'sync'
   | 'blocker';
 
 export type AppEnforcementMode = 'warn' | 'close';
@@ -88,6 +134,13 @@ export interface IFocusSessionRecord {
   plannedDurationMs: number;
   status: SessionStatus;
   linkedTaskId: string | null;
+  /** Optional origin metadata for Focus Together sessions (safe backward-compat). */
+  source?: 'solo' | 'together';
+  roomName?: string;
+  roomId?: string;
+  /** Optional workspace attribution for Workspace-launched sessions. */
+  workspaceId?: string;
+  workspaceName?: string;
 }
 
 export interface IScheduleTask {

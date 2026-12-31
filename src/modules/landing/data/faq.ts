@@ -30,20 +30,20 @@ export const FAQ_ITEMS: readonly IFaqItem[] = [
     id: 'phone',
     question: 'Can I use it on my phone?',
     answer:
-      'Yes. Both this website and the web study workspace adapt to mobile screens with a compact bottom dock. Native mobile and desktop installers are future plans rather than current functionality.',
-    note: 'Responsive web today',
+      'Yes. You can use the responsive web workspace or install the Android APK directly from the Download page. Both include offline focus timers, schedules, analytics, ambient audio, and themes.',
+    note: 'Web & Android',
   },
   {
     id: 'blocker',
-    question: 'Can I block distracting websites?',
-    answer: `Website and app blocking are not currently active inside the browser workspace because a regular web app cannot enforce system-wide blocks honestly. Use fullscreen Focus Mode today while native companion options remain a future consideration.`,
-    note: 'Not active in web app',
+    question: 'Can I block distracting applications?',
+    answer: `Yes, inside the Thermometer Windows desktop and Android apps. Distraction Blocker with Focus Lock supports preset and custom schedules, waiting delays down to zero minutes, screen-time analytics, and balanced confirmation overrides. Browser versions show an informational fallback because web apps cannot block installed software.`,
+    note: 'Windows & Android apps',
   },
   {
     id: 'download',
-    question: 'Will a downloadable version be available?',
+    question: 'Is a downloadable version available?',
     answer:
-      'Downloadable Windows and mobile versions are future plans, not current functionality. There is no installer to download today.',
-    note: 'Future plan',
+      'Yes. Downloadable installers for Windows (x64) and Android (APK) are available on the Download page, with native Linux support planned next.',
+    note: 'Windows & Android ready',
   },
 ] as const;
