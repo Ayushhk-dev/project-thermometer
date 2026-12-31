@@ -1,0 +1,92 @@
+name: Build Linux Packages (Tauri 2)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies (WebKitGTK 4.1 & tray/X11 tools)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            build-essential \
+            curl \
+            wget \
+            file \
+            libxdo-dev \
+            libssl-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libnotify-bin \
+            x11-utils
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: platforms/linux/src-tauri -> target
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Typecheck & build desktop frontend
+        run: npm run build:desktop
+
+      - name: Build Linux Tauri 2 bundles (AppImage, deb, rpm)
+        working-directory: platforms/linux
+        run: npx --prefix "$GITHUB_WORKSPACE" @tauri-apps/cli@2 build --bundles appimage,deb,rpm
+
+      - name: Rename Linux bundle artifacts
+        run: |
+          BUNDLE="platforms/linux/src-tauri/target/release/bundle"
+          APPIMAGE="$(find "$BUNDLE/appimage" -maxdepth 1 -type f -name '*.AppImage' | head -n1 || true)"
+          DEB="$(find "$BUNDLE/deb" -maxdepth 1 -type f -name '*.deb' | head -n1 || true)"
+          RPM="$(find "$BUNDLE/rpm" -maxdepth 1 -type f -name '*.rpm' | head -n1 || true)"
+          if [ -n "$APPIMAGE" ] && [ "$APPIMAGE" != "$BUNDLE/appimage/Thermometer-Linux-x64.AppImage" ]; then
+            cp -f "$APPIMAGE" "$BUNDLE/appimage/Thermometer-Linux-x64.AppImage"
+          fi
+          if [ -n "$DEB" ] && [ "$DEB" != "$BUNDLE/deb/Thermometer-Linux-x64.deb" ]; then
+            cp -f "$DEB" "$BUNDLE/deb/Thermometer-Linux-x64.deb"
+          fi
+          if [ -n "$RPM" ] && [ "$RPM" != "$BUNDLE/rpm/Thermometer-Linux-x64.rpm" ]; then
+            cp -f "$RPM" "$BUNDLE/rpm/Thermometer-Linux-x64.rpm"
+          fi
+          find "$BUNDLE" -maxdepth 2 -type f -name 'Thermometer-Linux-x64.*' -print0 | xargs -0 -r sha256sum
+
+      - name: Upload Linux AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thermometer-Linux-AppImage
+          if-no-files-found: warn
+          path: platforms/linux/src-tauri/target/release/bundle/appimage/Thermometer-Linux-x64.AppImage
+
+      - name: Upload Linux deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thermometer-Linux-deb
+          if-no-files-found: warn
+          path: platforms/linux/src-tauri/target/release/bundle/deb/Thermometer-Linux-x64.deb
+
+      - name: Upload Linux rpm artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Thermometer-Linux-rpm
+          if-no-files-found: warn
+          path: platforms/linux/src-tauri/target/release/bundle/rpm/Thermometer-Linux-x64.rpm
