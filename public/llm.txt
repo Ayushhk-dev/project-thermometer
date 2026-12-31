@@ -1,19 +1,17 @@
 # Thermometer
 
-> Local-first study timer, schedule, and analytics app for Web, Windows, and Android. 100% free, no accounts, no ads.
+> Free, local-first study planner, Pomodoro timer, schedule, analytics, and distraction blocker for Web, Windows, and Android. No accounts, no subscriptions, no ads.
 
-## Links
-- Website: https://project-thermometer.vercel.app/
-- Web App: https://project-thermometer.vercel.app/app
-- Downloads: https://project-thermometer.vercel.app/download
-- Privacy: https://project-thermometer.vercel.app/privacy
-- GitHub: https://github.com/Ayushhk-dev/project-thermometer
-- Releases: https://github.com/Ayushhk-dev/project-thermometer/releases/tag/v1.0.0
+## Official Pages
+- Homepage: https://project-thermometer.vercel.app/
+- Web Workspace: https://project-thermometer.vercel.app/app
+- Downloads (Windows x64 & Android APK): https://project-thermometer.vercel.app/download
+- Privacy Notice: https://project-thermometer.vercel.app/privacy
+- GitHub Repository: https://github.com/Ayushhk-dev/project-thermometer
+- v1.0.0 Releases: https://github.com/Ayushhk-dev/project-thermometer/releases/tag/v1.0.0
 
-## Key Features
-- Timestamp-based Focus and Break timer that persists across refreshes, sleep, and app restarts
-- Weekly Schedule with task CRUD and native scheduled reminders on Windows (toast) and Android (local notifications)
-- Analytics and streaks computed strictly from real local IndexedDB records
-- 13 offline Web Audio ambient sounds inside a compact Music popover
-- Four complete visual themes: Abyss, Aurora, Forest, and Ember
-- Validated JSON export/import for moving data between Web, Windows, and Android
+## Platform Availability
+- Web: Full local-first workspace (timer, schedule, analytics, themes, offline audio, Study Together, Workspaces). Distraction Blocker displays an honest browser-unsupported message.
+- Windows (x64, Tauri 2): Full native app including toast reminders and user-mode Distraction Blocker with Focus Lock.
+- Android (Capacitor 8 APK): Full native app including local notifications, UsageStatsManager & overlay-aware Distraction Blocker.
+- Linux: Planned native desktop release.
