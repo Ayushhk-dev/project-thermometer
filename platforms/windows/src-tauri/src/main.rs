@@ -1,11 +1,18 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod windows_blocker;
 mod windows_notifications;
 
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+use windows_blocker::{
+    discover_windows_apps_inner, get_foreground_app_inner, get_permissions_inner,
+    launch_windows_app_inner, open_windows_settings_inner, pick_windows_exe_inner,
+    set_startup_enabled_inner, spawn_foreground_monitor, BlockerMonitorConfig, BlockerRuntimeState,
+    DiscoveredWindowsApp, ForegroundAppInfo, WindowsBlockerPermissions,
+};
 use windows_notifications::{
     cancel_task_notification_inner, schedule_task_notification_inner,
     sync_task_notifications_inner, NativeResult, TaskNotificationPayload,
@@ -60,6 +67,57 @@ fn quit_app(app: AppHandle, prefs: tauri::State<'_, Mutex<TrayPrefs>>) {
     app.exit(0);
 }
 
+#[tauri::command]
+fn discover_windows_apps() -> Vec<DiscoveredWindowsApp> {
+    discover_windows_apps_inner()
+}
+
+#[tauri::command]
+fn pick_windows_exe() -> Option<DiscoveredWindowsApp> {
+    pick_windows_exe_inner()
+}
+
+#[tauri::command]
+fn get_foreground_window_app() -> Option<ForegroundAppInfo> {
+    get_foreground_app_inner()
+}
+
+#[tauri::command]
+fn get_blocker_permissions_windows() -> WindowsBlockerPermissions {
+    get_permissions_inner()
+}
+
+#[tauri::command]
+fn set_blocker_startup_enabled(enabled: bool) -> bool {
+    set_startup_enabled_inner(enabled)
+}
+
+#[tauri::command]
+fn update_blocker_monitor(
+    blocker_state: tauri::State<'_, Arc<Mutex<BlockerRuntimeState>>>,
+    config: BlockerMonitorConfig,
+) {
+    if let Ok(mut guard) = blocker_state.lock() {
+        guard.active = config.active;
+        guard.blocked_processes = config
+            .blocked_processes
+            .into_iter()
+            .map(|p| p.trim().to_lowercase())
+            .filter(|p| !p.is_empty())
+            .collect();
+    }
+}
+
+#[tauri::command]
+fn launch_windows_app(exe_path: String) -> Result<(), String> {
+    launch_windows_app_inner(&exe_path)
+}
+
+#[tauri::command]
+fn open_windows_settings(target: String) -> bool {
+    open_windows_settings_inner(&target)
+}
+
 fn focus_main_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.show();
@@ -84,6 +142,8 @@ fn parse_deep_link_task_id(args: &[String]) -> Option<String> {
 
 fn main() {
     let tray_prefs = Mutex::new(TrayPrefs::default());
+    let blocker_state = Arc::new(Mutex::new(BlockerRuntimeState::default()));
+    let monitor_state = blocker_state.clone();
 
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, args, _cwd| {
@@ -93,9 +153,13 @@ fn main() {
             }
         }))
         .manage(tray_prefs)
+        .manage(blocker_state)
         .setup(move |app| {
             // Silently ensure Windows recognizes Thermometer's AppUserModelID for toast notifications.
             windows_notifications::ensure_app_identity();
+
+            // Start lightweight user-mode foreground app watcher for Distraction Blocker.
+            spawn_foreground_monitor(app.handle().clone(), monitor_state.clone());
 
             // System tray icon & actions
             let reopen_item =
@@ -173,6 +237,14 @@ fn main() {
             set_tray_preferences,
             hide_to_tray,
             quit_app,
+            discover_windows_apps,
+            pick_windows_exe,
+            get_foreground_window_app,
+            get_blocker_permissions_windows,
+            set_blocker_startup_enabled,
+            update_blocker_monitor,
+            launch_windows_app,
+            open_windows_settings,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Thermometer desktop application");
